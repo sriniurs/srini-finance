@@ -1,5 +1,81 @@
 [
   {
+    "id": "long-call-0",
+    "label": "Long Call",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "long-put-0",
+    "label": "Long Put",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 70,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "short-call-0",
+    "label": "Short Call",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "short-put-0",
+    "label": "Short Put",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 70,
+        "expiry": 30
+      }
+    ]
+  },
+  {
     "id": "bull-call-spread-0",
     "label": "Bull Call Spread",
     "spot": 25000,

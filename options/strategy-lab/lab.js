@@ -4,7 +4,7 @@ const key='srini-finance-strategy-lab-v1';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const seed=(n=2)=>({spot:25000,lot:65,iv:12,days:30,scenario:25000,template:'',legs:Array.from({length:n},()=>({type:'C',side:1,qty:1,strike:25000,entry:0,expiry:30}))});
 const number=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
-const valid=s=>s&&number(s.spot,1,1e7)&&number(s.lot,1,1e5)&&Number.isInteger(s.lot)&&number(s.iv,.1,500)&&number(s.scenario,0,1e7)&&number(s.days,0,365)&&Array.isArray(s.legs)&&[2,3,4].includes(s.legs.length)&&s.legs.every(l=>l&&['C','P','S'].includes(l.type)&&[1,-1].includes(l.side)&&number(l.qty,1,1e4)&&Number.isInteger(l.qty)&&number(l.strike,0,1e7)&&number(l.entry,0,1e7)&&number(l.expiry,1,365)&&Number.isInteger(l.expiry))&&s.legs.some(l=>l.type!=='S');
+const valid=s=>s&&number(s.spot,1,1e7)&&number(s.lot,1,1e5)&&Number.isInteger(s.lot)&&number(s.iv,.1,500)&&number(s.scenario,0,1e7)&&number(s.days,0,365)&&Array.isArray(s.legs)&&[1,2,3,4].includes(s.legs.length)&&s.legs.every(l=>l&&['C','P','S'].includes(l.type)&&[1,-1].includes(l.side)&&number(l.qty,1,1e4)&&Number.isInteger(l.qty)&&number(l.strike,0,1e7)&&number(l.entry,0,1e7)&&number(l.expiry,1,365)&&Number.isInteger(l.expiry))&&s.legs.some(l=>l.type!=='S');
 const presets=JSON.parse($('strategyPresets').textContent);
 let db={last:null,items:[]},active=null,state=seed();
 try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.items)){db={last:raw.last,items:raw.items.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&valid(x.state))};}}catch{}
@@ -14,7 +14,7 @@ const message=t=>{$('status').textContent=t;};
 function persist(next){try{localStorage.setItem(key,JSON.stringify(next));db=next;return true;}catch{message('Could not save in this browser. Check whether local storage is enabled or has space.');return false;}}
 function options(node,values){node.replaceChildren(...values.map(([value,label])=>new Option(label,value)));}
 function syncSaved(){options($('saved'),[['','Choose a saved strategy'],...db.items.map(x=>[x.id,x.name])]);$('saved').value=active||'';$('remove').disabled=!active;}
-function syncPresets(){const n=state.legs.length;const matches=presets.filter(p=>p.legs.length===n);options($('preset'),[['','Custom '+n+'-leg strategy'],...matches.map(p=>[p.id,p.label])]);$('preset').value=matches.some(p=>p.id===state.template)?state.template:'';$('legCountHint').textContent='Showing '+n+' leg inputs and only '+n+'-leg templates.';}
+function syncPresets(){const n=state.legs.length;const matches=presets.filter(p=>p.legs.length===n);options($('preset'),[['','Custom '+n+'-leg strategy'],...matches.map(p=>[p.id,p.label])]);$('preset').value=matches.some(p=>p.id===state.template)?state.template:'';$('legCountHint').textContent='Showing '+n+' leg '+(n===1?'input':'inputs')+' and only '+n+'-leg templates.';}
 function field(label,markup){return '<label>'+label+markup+'</label>';}
 function numeric(k,v,lo,hi,step){return '<input type="number" data-k="'+k+'" value="'+v+'" min="'+lo+'" max="'+hi+'" step="'+step+'" required>';}
 function legRows(){
