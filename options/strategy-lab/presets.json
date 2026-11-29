@@ -1,0 +1,996 @@
+[
+  {
+    "id": "bull-call-spread-0",
+    "label": "Bull Call Spread",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "bear-put-spread-0",
+    "label": "Bear Put Spread",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "bull-put-spread-0",
+    "label": "Bull Put Spread",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "bear-call-spread-0",
+    "label": "Bear Call Spread (Call Credit Spread)",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25300,
+        "entry": 20,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "covered-call-0",
+    "label": "Covered Call",
+    "spot": 1000,
+    "lot": 1500,
+    "iv": 25.0,
+    "days": 30,
+    "scenario": 1000,
+    "legs": [
+      {
+        "type": "S",
+        "side": 1,
+        "qty": 1,
+        "strike": 1000,
+        "entry": 1000,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 1050,
+        "entry": 15,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "protective-put-0",
+    "label": "Protective Put",
+    "spot": 1000,
+    "lot": 1500,
+    "iv": 25.0,
+    "days": 30,
+    "scenario": 1000,
+    "legs": [
+      {
+        "type": "S",
+        "side": 1,
+        "qty": 1,
+        "strike": 1000,
+        "entry": 1000,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 950,
+        "entry": 12,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "collar-0",
+    "label": "Collar",
+    "spot": 1000,
+    "lot": 1500,
+    "iv": 25.0,
+    "days": 30,
+    "scenario": 1000,
+    "legs": [
+      {
+        "type": "S",
+        "side": 1,
+        "qty": 1,
+        "strike": 1000,
+        "entry": 1000,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 950,
+        "entry": 12,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 1050,
+        "entry": 15,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "synthetic-long-short-0",
+    "label": "Synthetic Long and Short",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "long-straddle-0",
+    "label": "Long Straddle",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "long-strangle-0",
+    "label": "Long Strangle",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "short-straddle-0",
+    "label": "Short Straddle",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "short-strangle-0",
+    "label": "Short Strangle",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "call-ratio-spread-0",
+    "label": "Call Ratio Spread (1×2)",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 2,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "call-ratio-back-spread-0",
+    "label": "Call Ratio Back-Spread",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 2,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "long-call-butterfly-0",
+    "label": "Long Call Butterfly",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 185,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 2,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "long-put-butterfly-0",
+    "label": "Long Put Butterfly",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 165,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 2,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 70,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "broken-wing-butterfly-0",
+    "label": "Broken-Wing Butterfly",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 185,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 2,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "iron-butterfly-0",
+    "label": "Iron Butterfly",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 45,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "reverse-iron-butterfly-0",
+    "label": "Reverse Iron Butterfly",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 45,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 110,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "iron-condor-0",
+    "label": "Iron Condor",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24700,
+        "entry": 25,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 70,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25300,
+        "entry": 20,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "reverse-iron-condor-0",
+    "label": "Short (Reverse) Iron Condor",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24700,
+        "entry": 25,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 70,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25300,
+        "entry": 20,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "long-condor-0",
+    "label": "Long Call Condor and Put Condor",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 260,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 185,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "jade-lizard-0",
+    "label": "Jade Lizard",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 70,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 80,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "seagull-0",
+    "label": "Seagull",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 45,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "box-spread-0",
+    "label": "Box Spread",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 343.1,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 253.67,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 453.67,
+        "expiry": 30
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 343.1,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "ladders-0",
+    "label": "Bull Call Ladder and Bear Put Ladder",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 30,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 45,
+        "expiry": 30
+      },
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25300,
+        "entry": 20,
+        "expiry": 30
+      }
+    ]
+  },
+  {
+    "id": "calendar-spread-0",
+    "label": "Calendar Spread",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 4,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 125.29,
+        "expiry": 4
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25000,
+        "entry": 207.77,
+        "expiry": 11
+      }
+    ]
+  },
+  {
+    "id": "diagonal-spread-0",
+    "label": "Diagonal Spread",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 4,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25100,
+        "entry": 81.83,
+        "expiry": 4
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 24900,
+        "entry": 261.18,
+        "expiry": 11
+      }
+    ]
+  },
+  {
+    "id": "double-calendar-0",
+    "label": "Double Calendar",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 4,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 50.28,
+        "expiry": 4
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 123.67,
+        "expiry": 11
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 49.46,
+        "expiry": 4
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 122.13,
+        "expiry": 11
+      }
+    ]
+  },
+  {
+    "id": "double-diagonal-0",
+    "label": "Double Diagonal",
+    "spot": 25000,
+    "lot": 65,
+    "iv": 12.0,
+    "days": 4,
+    "scenario": 25000,
+    "legs": [
+      {
+        "type": "C",
+        "side": -1,
+        "qty": 1,
+        "strike": 25200,
+        "entry": 50.28,
+        "expiry": 4
+      },
+      {
+        "type": "C",
+        "side": 1,
+        "qty": 1,
+        "strike": 25300,
+        "entry": 92.37,
+        "expiry": 11
+      },
+      {
+        "type": "P",
+        "side": -1,
+        "qty": 1,
+        "strike": 24800,
+        "entry": 49.46,
+        "expiry": 4
+      },
+      {
+        "type": "P",
+        "side": 1,
+        "qty": 1,
+        "strike": 24700,
+        "entry": 90.26,
+        "expiry": 11
+      }
+    ]
+  }
+]
