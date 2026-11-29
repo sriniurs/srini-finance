@@ -5,7 +5,8 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const seed=(n=2)=>({spot:25000,lot:65,iv:12,days:30,scenario:25000,template:'',legs:Array.from({length:n},()=>({type:'C',side:1,qty:1,strike:25000,entry:0,expiry:30}))});
 const number=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
 const valid=s=>s&&number(s.spot,1,1e7)&&number(s.lot,1,1e5)&&Number.isInteger(s.lot)&&number(s.iv,.1,500)&&number(s.scenario,0,1e7)&&number(s.days,0,365)&&Array.isArray(s.legs)&&[2,3,4].includes(s.legs.length)&&s.legs.every(l=>l&&['C','P','S'].includes(l.type)&&[1,-1].includes(l.side)&&number(l.qty,1,1e4)&&Number.isInteger(l.qty)&&number(l.strike,0,1e7)&&number(l.entry,0,1e7)&&number(l.expiry,1,365)&&Number.isInteger(l.expiry))&&s.legs.some(l=>l.type!=='S');
-let db={last:null,items:[]},active=null,state=seed(),presets=[];
+const presets=JSON.parse($('strategyPresets').textContent);
+let db={last:null,items:[]},active=null,state=seed();
 try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(raw&&Array.isArray(raw.items)){db={last:raw.last,items:raw.items.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&valid(x.state))};}}catch{}
 const money=n=>{const v=Math.round(n);return (v<0?'−':v>0?'+':'')+'₹'+Math.abs(v).toLocaleString('en-IN');};
 const fmt=n=>Math.round(n).toLocaleString('en-IN');
@@ -13,7 +14,7 @@ const message=t=>{$('status').textContent=t;};
 function persist(next){try{localStorage.setItem(key,JSON.stringify(next));db=next;return true;}catch{message('Could not save in this browser. Check whether local storage is enabled or has space.');return false;}}
 function options(node,values){node.replaceChildren(...values.map(([value,label])=>new Option(label,value)));}
 function syncSaved(){options($('saved'),[['','Choose a saved strategy'],...db.items.map(x=>[x.id,x.name])]);$('saved').value=active||'';$('remove').disabled=!active;}
-function syncPresets(){const n=+$('count').value;options($('preset'),[['','Custom strategy'],...presets.filter(x=>x.legs.length===n).map(x=>[x.id,x.label])]);$('preset').value=state.template||'';if($('preset').selectedIndex<0)$('preset').value='';}
+function syncPresets(){const n=state.legs.length;const matches=presets.filter(p=>p.legs.length===n);options($('preset'),[['','Custom '+n+'-leg strategy'],...matches.map(p=>[p.id,p.label])]);$('preset').value=matches.some(p=>p.id===state.template)?state.template:'';$('legCountHint').textContent='Showing '+n+' leg inputs and only '+n+'-leg templates.';}
 function field(label,markup){return '<label>'+label+markup+'</label>';}
 function numeric(k,v,lo,hi,step){return '<input type="number" data-k="'+k+'" value="'+v+'" min="'+lo+'" max="'+hi+'" step="'+step+'" required>';}
 function legRows(){
@@ -77,7 +78,7 @@ for(const k of ['spot','lot','iv','scenario'])$(k).addEventListener('input',()=>
 $('days').addEventListener('input',()=>{state.days=+$('days').value;draw();});
 $('niftyQuote').addEventListener('input',()=>{const value=$('niftyQuote').valueAsNumber;niftyQuote=number(value,1,1e7)?value:null;draw();});
 $('count').addEventListener('change',()=>{const n=+$('count').value;state.legs=Array.from({length:n},(_,i)=>state.legs[i]||seed(n).legs[i]);state.template='';syncPresets();legRows();draw();});
-$('preset').addEventListener('change',()=>{const p=presets.find(x=>x.id===$('preset').value);if(p){state={...clone(p),template:p.id};if(!active&&!$('name').value)$('name').value=p.label;show();}else state.template='';});
+$('preset').addEventListener('change',()=>{const p=presets.find(x=>x.id===$('preset').value&&x.legs.length===state.legs.length);if(p){state={...clone(p),template:p.id};if(!active&&!$('name').value)$('name').value=p.label;show();}else{state.template='';syncPresets();}});
 $('payoff').addEventListener('pointerdown',pick);$('payoff').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pick(e);});
 function pick(e){if(!span)return;const b=$('payoff').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*680,t=Math.max(0,Math.min(1,(x-64)/588));state.scenario=Math.round(span.lo+(span.hi-span.lo)*t);$('scenario').value=state.scenario;draw();}
 function open(item){active=item.id;state=clone(item.state);$('name').value=item.name;show();syncSaved();}
@@ -87,4 +88,3 @@ $('reset').addEventListener('click',()=>{active=null;state=seed();$('name').valu
 $('remove').addEventListener('click',()=>{const item=db.items.find(x=>x.id===active);if(!item||!confirm('Delete saved strategy “'+item.name+'” from this browser?'))return;const items=db.items.filter(x=>x.id!==active);if(persist({items,last:db.last===active?(items[0]?.id||null):db.last})){active=null;syncSaved();message('Removed '+item.name+' from saved strategies. The editor is unchanged.');}});
 const recent=db.items.find(x=>x.id===db.last)||db.items[0];
 if(recent){open(recent);message('Restored '+recent.name+' from this browser.');}else{show();syncSaved();}
-fetch('./presets.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{presets=data;syncPresets();}).catch(()=>{message('Strategy templates are unavailable. You can still build and save a custom strategy.');});
