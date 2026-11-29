@@ -30,9 +30,10 @@ function normal(x){const t=1/(1+.2316419*Math.abs(x)),p=.3989423*Math.exp(-x*x/2
 function option(t,s,k,d,iv){if(k===0)return t==='C'?s:0;if(s===0)return t==='P'?k:0;if(d<=0)return Math.max(0,t==='C'?s-k:k-s);const v=iv*Math.sqrt(d/365),a=Math.log(s/k)/v+v/2,c=s*normal(a)-k*normal(a-v);return Math.max(0,t==='C'?c:c-s+k);}
 const first=()=>Math.min(...state.legs.filter(l=>l.type!=='S').map(l=>l.expiry));
 function pnl(price,left){const elapsed=first()-left;return state.lot*state.legs.reduce((sum,l)=>sum+l.side*l.qty*((l.type==='S'?price:option(l.type,price,l.strike,l.expiry-elapsed,state.iv/100))-l.entry),0);}
-let span=null;
+let span=null,niftyQuote=null;
 function draw(){
  const svg=$('payoff'),d=first();span=null;
+ const quotePnl=$('quotePnl');quotePnl.hidden=true;
  $('days').max=Number.isFinite(d)?d:0;state.days=Math.min(Math.max(0,state.days),Number.isFinite(d)?d:0);$('days').value=state.days;
  $('dayValue').textContent=state.days+' of '+(Number.isFinite(d)?d:'—');
  if(!valid(state)){svg.innerHTML='';$('expiryValue').textContent=$('selectedValue').textContent='—';$('chartNote').textContent='Enter valid inputs and include at least one option leg.';return;}
@@ -42,8 +43,9 @@ function draw(){
  $('expiryValue').textContent=money(pnl(state.scenario,0));$('selectedValue').textContent=money(pnl(state.scenario,state.days));
  $('chartNote').textContent=state.days===0?'The curves overlap at expiry; the green line is dashed.':mixed?'Yellow includes the modeled value of legs still open at first expiry.':'Tap or move across the chart to inspect the payoff at a different underlying price.';
  const strikes=state.legs.filter(l=>l.type!=='S').map(l=>l.strike);
- const pad=Math.max(1,state.spot*.05),lo=Math.max(0,Math.min(Math.min(state.spot,...strikes)-pad,state.scenario)),hi=Math.max(Math.max(state.spot,...strikes)+pad,state.scenario);
- span={lo,hi};const points=[...new Set([...Array.from({length:121},(_,i)=>lo+(hi-lo)*i/120),...strikes,state.scenario])].sort((a,b)=>a-b);
+ const refs=niftyQuote===null?[state.scenario]:[state.scenario,niftyQuote];
+ const pad=Math.max(1,state.spot*.05),lo=Math.max(0,Math.min(Math.min(state.spot,...strikes)-pad,...refs)),hi=Math.max(Math.max(state.spot,...strikes)+pad,...refs);
+ span={lo,hi};const points=[...new Set([...Array.from({length:121},(_,i)=>lo+(hi-lo)*i/120),...strikes,...refs])].sort((a,b)=>a-b);
  const y0=points.map(p=>pnl(p,0)),y1=points.map(p=>pnl(p,state.days));
  const top=Math.max(1,...y0,...y1),bot=Math.min(-1,...y0,...y1);
  const x=p=>64+(p-lo)/(hi-lo)*588,y=v=>18+(top-v)/(top-bot)*240;
@@ -52,14 +54,28 @@ function draw(){
  const text=(x,y,t,anchor)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+dim+'" font-family="IBM Plex Mono,monospace" font-size="17">'+t+'</text>';
  const curves=(v,c,dash)=>'<polyline data-curve="'+(c===yellow?'expiry':'selected')+'" points="'+points.map((p,i)=>x(p).toFixed(1)+','+y(v[i]).toFixed(1)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(c===yellow?'3.5':'2.8')+'" '+(dash?'stroke-dasharray="7 5"':'')+'/>';
  const sx=x(state.scenario);
+ let marker='';
+ if(niftyQuote!==null){
+  const qx=x(niftyQuote),value=pnl(niftyQuote,state.days),qy=y(value),tone=Math.round(value)<0?'#ff9189':Math.round(value)>0?green:'#e9edf3';
+  const price=niftyQuote.toLocaleString('en-IN',{maximumFractionDigits:2}),label='Nifty 50 '+price+' · '+money(value);
+  const size=16,bw=Math.min(480,label.length*10+24),bx=Math.max(65,Math.min(651-bw,qx>358?qx-bw-9:qx+9)),by=qy<55?Math.min(224,qy+13):Math.max(19,qy-36);
+  marker=line(qx,18,qx,258,'#e9edf3','stroke-width="1.7" stroke-dasharray="1 5" stroke-linecap="round" data-marker="nifty-50"')+
+   '<circle cx="'+qx+'" cy="'+qy+'" r="4.5" fill="'+tone+'" stroke="#0f1b2d" stroke-width="1.6"/>'+
+   '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="27" rx="5" fill="#0b1320" stroke="#8b9bb3"/>'+
+   '<text x="'+(bx+9)+'" y="'+(by+18)+'" fill="'+tone+'" font-family="IBM Plex Mono,monospace" font-size="'+size+'">'+label+'</text>';
+  const summary='Nifty 50 '+price+' · '+money(value)+' modeled P/L at '+state.days+' day'+(state.days===1?'':'s')+' to '+(mixed?'first expiry':'expiry');
+  if(quotePnl.textContent!==summary)quotePnl.textContent=summary;
+  quotePnl.hidden=false;
+ }
  svg.innerHTML=[0,.25,.5,.75,1].map(i=>line(64,18+240*i,652,18+240*i,'#35455a')).join('')+line(64,y(0),652,y(0),'#8495ac','stroke-dasharray="5 4"')+
  line(sx,18,sx,258,'#b6c6d9','stroke-dasharray="3 4"')+curves(y0,yellow,false)+curves(y1,green,state.days===0)+
  [0,state.days].map((d,i)=>'<circle cx="'+sx+'" cy="'+y(pnl(state.scenario,d))+'" r="'+(i?3:5)+'" fill="'+(i?green:yellow)+'"/>').join('')+
- text(64,287,fmt(lo),'start')+text(358,287,fmt((lo+hi)/2),'middle')+text(652,287,fmt(hi),'end')+text(57,24,money(top),'end')+text(57,260,money(bot),'end');
+ text(64,287,fmt(lo),'start')+text(358,287,fmt((lo+hi)/2),'middle')+text(652,287,fmt(hi),'end')+text(57,24,money(top),'end')+text(57,260,money(bot),'end')+marker;
 }
 $('legs').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;const l=state.legs[+el.closest('fieldset').dataset.i];l[k]=k==='type'?el.value:k==='side'?+el.value:el.valueAsNumber;if(k==='type'){if(l.type==='S')l.entry=state.spot;legRows();}draw();});
 for(const k of ['spot','lot','iv','scenario'])$(k).addEventListener('input',()=>{state[k]=$(k).valueAsNumber;draw();});
 $('days').addEventListener('input',()=>{state.days=+$('days').value;draw();});
+$('niftyQuote').addEventListener('input',()=>{const value=$('niftyQuote').valueAsNumber;niftyQuote=number(value,1,1e7)?value:null;draw();});
 $('count').addEventListener('change',()=>{const n=+$('count').value;state.legs=Array.from({length:n},(_,i)=>state.legs[i]||seed(n).legs[i]);state.template='';syncPresets();legRows();draw();});
 $('preset').addEventListener('change',()=>{const p=presets.find(x=>x.id===$('preset').value);if(p){state={...clone(p),template:p.id};if(!active&&!$('name').value)$('name').value=p.label;show();}else state.template='';});
 $('payoff').addEventListener('pointerdown',pick);$('payoff').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pick(e);});
