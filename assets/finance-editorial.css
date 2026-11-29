@@ -37,3 +37,12 @@ body>.wrap{width:min(1160px,calc(100% - 32px))}
 .path-grid .card{padding:16px 20px}.path-grid p{color:var(--muted);margin:.4rem 0 0}
 .path-grid .path-status{color:#345579;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:.55rem}
 @media(max-width:640px){.path-grid{grid-template-columns:1fr}.path-grid .card{padding:12px 16px}}
+
+/* Opening Bell contrast and masthead refinement. */
+.brand img{height:49px;padding:0 5px;background:#fff;border-radius:7px;filter:saturate(1.13)}
+.sec{background:#dfeaff;color:#10417e}
+.lessons a{background:#fff;border-color:#bdd1ed;color:#142339}
+.lessons a:hover,.lessons a:focus-visible{background:#e1edff;border-color:#91b3e5}
+.lesson-no{color:#30527d}
+.topicnav a{color:#173d70;background:#fff;border-color:#acc5e6}
+@media(max-width:500px){.brand img{height:42px}}

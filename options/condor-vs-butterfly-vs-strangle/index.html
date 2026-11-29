@@ -136,7 +136,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 .mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
 .formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
-</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=1"></head>
+</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=2"></head>
 <body class="opening-article"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
     <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
     <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
@@ -177,9 +177,9 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
  <p>From #52, #50 and #35 (our arithmetic, invented prices, one lot of 65). Hedged positions usually need less margin than naked ones.<a class="ref" href="#s1">[1]</a></p>
 </section><section class="pane" id="cmp"><h2>Overlay all three</h2>
  <label>Nifty at expiry: <span class="num" id="xv">25,000</span></label><input type="range" id="xs" min="24500" max="25500" step="10" value="25000">
- <div class="out"><span style="color:#f2c14e">Iron butterfly</span><span class="big" id="o1"></span></div>
- <div class="out"><span style="color:#3ccf94">Iron condor</span><span class="big" id="o2"></span></div>
- <div class="out"><span style="color:#ff7a70">Short strangle</span><span class="big" id="o3"></span></div>
+ <div class="out"><span style="color:#885400">Iron butterfly</span><span class="big" id="o1"></span></div>
+ <div class="out"><span style="color:#087b54">Iron condor</span><span class="big" id="o2"></span></div>
+ <div class="out"><span style="color:#a72b3a">Short strangle</span><span class="big" id="o3"></span></div>
  <svg id="ch" viewBox="0 0 340 170" aria-label="Three payoffs"></svg>
  <p class="sm">Invented prices from #35, #50 and #52; one lot of 65; before charges. The strangle line keeps falling beyond the chart.</p>
 </section><section class="pane"><h2>Each one, before expiry</h2><div class="seg" id="qpre"><button data-v="0" class="on">Iron butterfly</button><button data-v="1">Iron condor</button><button data-v="2">Short strangle</button></div><div class="seg" id="qmode"><button data-v="exp">At expiry</button><button data-v="month">Before expiry</button></div><div id="qrows"></div><label>Nifty: <span class="num" id="qxv"></span></label><input type="range" id="qx" min="0" max="100000" step="10" value="25000"><div id="qtm" style="display:none"><label>Days left to expiry: <span class="num" id="qdv"></span></label><input type="range" id="qd" min="0" max="30" step="1" value="30" style="direction:rtl"></div><div class="out"><span>Profit / loss</span><span class="big" id="qpl"></span></div><svg id="qch" viewBox="0 0 340 170" aria-label="Payoff chart"></svg><div class="sm" id="qleg" style="margin-top:4px"></div><div class="sm" style="margin-top:2px">Tip: drag your finger or mouse along the chart to read the values.</div><div class="msg" id="qmsg"></div><p class="sm">One lot of 65, before charges. &#8220;At expiry&#8221; uses this article&#8217;s invented prices. &#8220;Before expiry&#8221; reprices every option with a standard model (30 days left, volatility held steady at 12%), so its costs differ. A learning tool, not trading advice.</p></section><p style="font-size:15.5px"><b>Tap &#8220;Before expiry&#8221;</b> to use the days-left slider. The green line shows the day you select; the yellow line shows the expiry payoff. At zero days the lines overlap. The separate At expiry view uses this lesson&#8217;s prices. The sharp corners of the expiry diagram only appear on the last day; before that, time value rounds them off (#8, #13).</p><section class="step"><div class="hd"><span class="n">03</span><h2>How to read the trade-off</h2></div>

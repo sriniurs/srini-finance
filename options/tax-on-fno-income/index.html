@@ -136,7 +136,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 .mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
 .formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
-</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=1"></head>
+</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=2"></head>
 <body class="opening-article"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
     <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
     <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
@@ -160,11 +160,11 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
  <h1>Tax on F&O Income</h1>
  <p>Business income, not capital gains. Turnover, losses, audits and the deadline that matters.</p>
  <div class="art"><svg viewBox="0 0 320 110"><g font-family="IBM Plex Mono" font-size="12" font-weight="600">
-<rect x="20" y="12" width="280" height="86" rx="12" fill="#1d2c44"/>
-<text x="36" y="38" fill="#3ccf94">+1,300</text><text x="36" y="58" fill="#ff7a70">−5,200</text><text x="36" y="78" fill="#3ccf94">+7,800</text>
-<text x="150" y="38" fill="#9aa6b8" font-size="10">NET</text><text x="150" y="56" fill="#e9edf3">+3,900</text>
-<text x="230" y="38" fill="#9aa6b8" font-size="10">TURNOVER</text><text x="230" y="56" fill="#f2c14e">14,300</text>
-<text x="150" y="84" fill="#9aa6b8" font-size="10">ITR-3 · slab rate</text></g></svg></div>
+<rect x="20" y="12" width="280" height="86" rx="12" fill="#e1edff"/>
+<text x="36" y="38" fill="#087b54">+1,300</text><text x="36" y="58" fill="#a72b3a">−5,200</text><text x="36" y="78" fill="#087b54">+7,800</text>
+<text x="150" y="38" fill="#47617f" font-size="10">NET</text><text x="150" y="56" fill="#213d5c">+3,900</text>
+<text x="230" y="38" fill="#47617f" font-size="10">TURNOVER</text><text x="230" y="56" fill="#885400">14,300</text>
+<text x="150" y="84" fill="#47617f" font-size="10">ITR-3 · slab rate</text></g></svg></div>
  <div class="tags"><span class="v">Basics</span><span class="">Tax</span><span class="">Calculator</span></div>
 </section>
 <nav class="rf"><span>Read first</span><a href="../should-you-trade-options/">#1 Should You Trade Options at All?</a><a href="../real-cost-of-a-trade/">#20 The Real Cost of a Trade</a></nav><div class="tldr"><h3>In 20 seconds</h3><ul><li>F&amp;O profit is <b>non-speculative business income</b>, taxed at your slab rate, not at capital-gains rates.<a class="ref" href="#s1">[1]</a></li><li>&#8220;Turnover&#8221; for F&amp;O is the <b>absolute sum of profits and losses</b>, not the contract value.<a class="ref" href="#s2">[2]</a></li><li>Losses can reduce other income <b>except salary</b>, and the rest carries forward for <b>8 years</b>, but only if you file on time.<a class="ref" href="#s1">[1]</a></li><li>The Income-tax Act, 2025 applies from 1 April 2026; the F&amp;O rules moved to new section numbers.<a class="ref" href="#s1">[1]</a></li></ul></div><section class="step"><div class="hd"><span class="n">01</span><h2>What kind of income is it?</h2></div>
@@ -180,9 +180,9 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
  <p>Our arithmetic. Note how the loss <b>adds</b> to turnover.</p>
 </section><section class="pane" id="tv"><h2>Turnover calculator</h2>
  <label>Enter each trade&#8217;s profit or loss in ₹, separated by commas</label>
- <input type="text" id="ti" value="1300, -5200, 7800" style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px 'IBM Plex Mono',monospace">
+ <input type="text" id="ti" value="1300, -5200, 7800" style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #a6bfdc;background:#ffffff;color:#213d5c;font:600 15px 'IBM Plex Mono',monospace">
  <div class="out"><span>Net</span><span class="big" id="tn"></span></div>
- <div class="out"><span>Turnover</span><span class="big" id="tt" style="color:#f2c14e"></span></div>
+ <div class="out"><span>Turnover</span><span class="big" id="tt" style="color:#885400"></span></div>
  <div class="msg" id="tm"></div>
  <p class="sm">Absolute sum of profits and losses only. Doesn&#8217;t add premium on sold options or apply any audit rule: a learning aid, not a tax tool.</p>
 </section><section class="step"><div class="hd"><span class="n">03</span><h2>When an audit applies</h2></div>

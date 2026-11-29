@@ -136,7 +136,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 .mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
 .formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
-</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=1"></head>
+</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=2"></head>
 <body class="opening-article"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
     <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
     <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
@@ -161,8 +161,8 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
  <p>In, at or out of the money. One question tells you which, for calls and for puts.</p>
  <div class="art"><svg viewBox="0 0 320 100"><line x1="14" y1="56" x2="306" y2="56" stroke="#3a4a62" stroke-width="3"/>
 <g font-family="IBM Plex Mono" font-size="10" text-anchor="middle" fill="#9aa6b8"><circle cx="40" cy="56" r="7" fill="#3ccf94"/><text x="40" y="84">24800</text><circle cx="100" cy="56" r="7" fill="#3ccf94"/><text x="100" y="84">24900</text><circle cx="160" cy="56" r="7" fill="#f2c14e"/><text x="160" y="84">25000</text><circle cx="220" cy="56" r="7" fill="#ff7a70"/><text x="220" y="84">25100</text><circle cx="280" cy="56" r="7" fill="#ff7a70"/><text x="280" y="84">25200</text></g>
-<path d="M160 18v28" stroke="#f2c14e" stroke-width="2"/><text x="160" y="14" fill="#f2c14e" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">NIFTY 25,000</text>
-<text x="70" y="36" fill="#3ccf94" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">calls ITM</text><text x="250" y="36" fill="#ff7a70" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">calls OTM</text></svg></div>
+<path d="M160 18v28" stroke="#f2c14e" stroke-width="2"/><text x="160" y="14" fill="#885400" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">NIFTY 25,000</text>
+<text x="70" y="36" fill="#087b54" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">calls ITM</text><text x="250" y="36" fill="#a72b3a" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">calls OTM</text></svg></div>
  <div class="tags"><span class="v">Basics</span><span class="">Pictures</span><span class="">Interactive</span></div>
 </section>
 <nav class="rf"><span>Read first</span><a href="../call-option/">#3 The Call Option</a><a href="../put-option/">#4 The Put Option</a><a href="../anatomy-of-an-option-contract/">#6 Anatomy of an Option Contract</a></nav><div class="tldr"><h3>In 20 seconds</h3><ul><li><b>In the money (ITM):</b> the option would be worth something if it expired right now.<a class="ref" href="#s1">[1]</a></li><li><b>At the money (ATM):</b> the strike closest to the current price.<a class="ref" href="#s1">[1]</a></li><li><b>Out of the money (OTM):</b> it would be worth nothing right now.<a class="ref" href="#s1">[1]</a></li><li>Calls and puts are opposite: a strike that is ITM for a call is OTM for a put.</li></ul></div><section class="step"><div class="hd"><span class="n">01</span><h2>One question decides it</h2></div>
@@ -179,7 +179,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 </section><section class="pane" id="mn"><h2>Move Nifty and watch the labels</h2>
  <label>Nifty now: <span class="num" id="mv">25,000</span></label>
  <input type="range" id="ms" min="24700" max="25300" step="10" value="25000">
- <div class="tbl" style="background:#151f2e;border-color:#2a3646;margin-top:12px"><table id="mt"></table></div>
+ <div class="tbl" style="background:#ffffff;border-color:#a6bfdc;margin-top:12px"><table id="mt"></table></div>
  <p class="sm">Green = ITM, amber = ATM, red = OTM. ATM is whichever strike is closest.</p>
 </section><section class="step"><div class="hd"><span class="n">03</span><h2>ITM is not the same as profit</h2></div>
  <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>So if I buy an ITM option, I&#8217;m already winning?</p></div>

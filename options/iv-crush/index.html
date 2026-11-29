@@ -136,7 +136,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 .mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
 .formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
-</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=1"></head>
+</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=2"></head>
 <body class="opening-article"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
     <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
     <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
@@ -160,9 +160,9 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
  <h1>IV Crush and Event Trading</h1>
  <p>Why option prices drop after big news, even when you guessed the direction right.</p>
  <div class="art"><svg viewBox="0 0 320 110"><g font-family="IBM Plex Mono" font-size="11" text-anchor="middle">
-<rect x="40" y="21" width="70" height="79" rx="6" fill="#ff7a70"/><text x="75" y="15" fill="#e9edf3">₹188</text><text x="75" y="108" fill="#9aa6b8">before news</text>
-<rect x="210" y="43" width="70" height="57" rx="6" fill="#7fa6ff"/><text x="245" y="37" fill="#e9edf3">₹135</text><text x="245" y="108" fill="#9aa6b8">after (+50 pts)</text>
-<path d="M120 50h78" stroke="#f2c14e" stroke-width="3" marker-end="url(#a)"/><text x="160" y="42" fill="#f2c14e">IV 18% → 12%</text></g>
+<rect x="40" y="21" width="70" height="79" rx="6" fill="#ff7a70"/><text x="75" y="15" fill="#213d5c">₹188</text><text x="75" y="108" fill="#47617f">before news</text>
+<rect x="210" y="43" width="70" height="57" rx="6" fill="#7fa6ff"/><text x="245" y="37" fill="#213d5c">₹135</text><text x="245" y="108" fill="#47617f">after (+50 pts)</text>
+<path d="M120 50h78" stroke="#f2c14e" stroke-width="3" marker-end="url(#a)"/><text x="160" y="42" fill="#885400">IV 18% → 12%</text></g>
 <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#f2c14e"/></marker></defs></svg></div>
  <div class="tags"><span class="v">Volatility</span><span class="">Events</span><span class="">Interactive</span></div>
 </section>
@@ -176,7 +176,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
  <p>Model estimates (our arithmetic). Nifty moved your way, yet the option lost value. With IV dropping to 12% the next day, Nifty would have had to rise about <b>135 points</b> just to get your money back.</p>
  <div class="chat b"><p><b>Prof. Bolt</b>The crush doesn&#8217;t mean the trade was stupid. It means the price already assumed a big move. You needed a move bigger than the one the market expected.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
 </section><section class="pane" id="ivc"><h2>Try the event yourself</h2>
- <p style="font-size:15px;color:#c9d2df">You bought the 25,000 CE at an IV of 18% with 4 days left. It&#8217;s now the next day.</p>
+ <p style="font-size:15px;color:#435b76">You bought the 25,000 CE at an IV of 18% with 4 days left. It&#8217;s now the next day.</p>
  <label>Nifty move after the news: <span class="num" id="iv1">+50</span></label><input type="range" id="i1" min="-300" max="300" step="10" value="50">
  <label>IV after the news: <span class="num" id="iv2">12</span>%</label><input type="range" id="i2" min="8" max="22" step="0.5" value="12">
  <div class="out"><span>Profit / loss per lot</span><span class="big" id="io"></span></div>
