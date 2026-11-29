@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Call Option — Options with Zappy &amp; Bolt</title>
+<meta name="description" content="The right to buy. Zappy and Prof. Bolt explain call options from both sides, buyer and seller, with Nifty at 25,000 and a payoff calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--paper:#f6f4ee;--card:#fff;--line:#d9d4c7;--grid:#e8e3d6;--mint:#0f8a5f;--mintbg:#e3f4ec;--coral:#d6453d;--coralbg:#fbe6e3;--amber:#e7a81c;--blue:#2453a6;--muted:#5d6675}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf3;--paper:#0d141f;--card:#151f2e;--line:#2a3646;--grid:#1a2533;--mint:#3ccf94;--mintbg:#123327;--coral:#ff7a70;--coralbg:#3a1c1b;--amber:#f2c14e;--blue:#7fa6ff;--muted:#9aa6b8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 Inter,system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
+.num{font-family:"IBM Plex Mono",monospace}
+/* masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.mast img{height:42px;width:auto}
+.mast .sec{font:700 13px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);padding:6px 9px;border-radius:6px}
+/* hero */
+.hero{background:#0f1b2d;color:#f6f4ee;border-radius:18px;padding:26px 22px 22px;position:relative;overflow:hidden}
+.hero .kick{font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#f2c14e;text-transform:uppercase}
+.hero h1{font-size:34px;margin:12px 0 10px}
+.hero p{margin:0 0 16px;color:#c9d2df}
+.hero svg.mini{width:100%;height:auto;display:block;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font:600 12px/1 "IBM Plex Mono",monospace;padding:7px 9px;border-radius:999px;background:#1d2c44;color:#e9edf3}
+.tags span.v{background:#f2c14e;color:#0f1b2d}
+/* tldr */
+.tldr{margin:18px 0;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
+.tldr h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.tldr ul{margin:0;padding-left:20px}
+/* steps */
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:18px 0}
+.step .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.step .n{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 16px "IBM Plex Mono",monospace}
+.step h2{font-size:24px}
+.step p{margin:10px 0}
+/* chat */
+.chat{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.chat .av{--skin:#e3a877;--hair:#1a1a1a;--blue:#1f7ad1;--grey:#b9bec4;--red:#e63946;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.chat p{margin:0;padding:10px 13px;border-radius:14px;font-size:16.5px;line-height:1.5}
+.chat p b{display:block;font:700 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.chat.z p{background:#e6eefc;color:#0f1b2d;border-top-left-radius:4px}
+.chat.b{justify-content:flex-end}
+.chat.b p{background:#fdf0d8;color:#0f1b2d;border-top-right-radius:4px}
+@media (prefers-color-scheme:dark){.chat.z p{background:#1c2b47;color:#e9edf3}.chat.b p{background:#3a2f17;color:#f6efe0}}
+/* legs */
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.leg{border-radius:12px;padding:12px;border:2px solid}
+.leg.sell{border-color:var(--coral);background:var(--coralbg)}
+.leg.buy{border-color:var(--mint);background:var(--mintbg)}
+.leg .t{font:700 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.leg .k{font:600 22px/1.3 "IBM Plex Mono",monospace;margin:6px 0 2px}
+.leg small{color:var(--muted);font-size:14px}
+.net{text-align:center;font:600 16px "IBM Plex Mono",monospace;padding:10px;border:2px dashed var(--line);border-radius:12px}
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line)}
+.tile .l{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:600 22px/1.3 "IBM Plex Mono",monospace;margin-top:4px}
+.tile .f{font-size:13px;color:var(--muted)}
+.tile.g .v{color:var(--mint)} .tile.r .v{color:var(--coral)} .tile.a .v{color:var(--amber)}
+/* scenarios */
+.scn{display:grid;gap:10px;margin:12px 0}
+.sc{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;border-radius:12px;padding:12px;border-left:6px solid}
+.sc .x{font:600 18px "IBM Plex Mono",monospace}
+.sc.g{border-color:var(--mint);background:var(--mintbg)} .sc.a{border-color:var(--amber);background:var(--paper)} .sc.r{border-color:var(--coral);background:var(--coralbg)}
+.sc p{margin:0;font-size:16px}
+/* calculator */
+.calc{background:#0f1b2d;color:#e9edf3;border-radius:16px;padding:18px;margin:18px 0}
+.calc h2{font-size:22px;color:#f2c14e}
+.calc .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.calc label{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
+.calc input[type=number]{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px "IBM Plex Mono",monospace}
+.calc input[type=range]{width:100%;accent-color:#f2c14e}
+.calc .out{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;margin-top:6px}
+.calc .pl{font-size:26px;font-weight:600}
+.calc svg{width:100%;height:auto;display:block;margin-top:10px}
+@media (max-width:420px){.calc .row{grid-template-columns:1fr 1fr}}
+/* risk */
+.risk{border:2px solid var(--coral);border-radius:16px;padding:18px;margin:18px 0;background:var(--card)}
+.risk h2{font-size:22px;color:var(--coral)}
+.risk ul{padding-left:20px;margin:8px 0}
+.risk li{margin:6px 0}
+.gloss dl{margin:0} .gloss dt{font:600 15px "IBM Plex Mono",monospace;margin-top:10px} .gloss dd{margin:2px 0 0;color:var(--muted);font-size:16px}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+.src ol{padding-left:20px;font-size:15px} .src li{margin:6px 0;word-break:break-word}
+.src a,.ref{color:var(--blue)} .ref{font-size:13px;text-decoration:none;vertical-align:super}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+
+@media (prefers-color-scheme:dark){.mast img{background:#f6f4ee;border-radius:12px;padding:5px 10px;height:46px}}
+
+.nw{white-space:nowrap}
+.rf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+.rf span{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rf a{font:600 13px/1.2 Inter,sans-serif;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:7px 11px}
+.next{display:block;text-decoration:none;color:var(--paper);background:var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0}
+.next small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.next span{display:block;font:700 22px/1.25 "Space Grotesk",sans-serif;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.two>div{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line);font-size:15.5px}
+.two h3{font-size:15px;margin-bottom:6px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tbl table{border-collapse:collapse;width:100%;font:500 14.5px/1.35 "IBM Plex Mono",monospace}
+.tbl th,.tbl td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl.wide th,.tbl.wide td{white-space:nowrap}
+.tbl th{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.tbl td.k{font-weight:600;background:var(--paper)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .itm{background:#fff4cc}
+@media (prefers-color-scheme:dark){.tbl .itm{background:#3a3216}}
+.lab{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pane{background:#0f1b2d;color:#e9edf3;border-radius:16px;padding:18px;margin:18px 0}
+.pane h2{font-size:22px;color:#f2c14e}
+.pane p{margin:8px 0}
+.pane .sm{font-size:13px;color:#9aa6b8;margin:6px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.seg button{font:600 13px "IBM Plex Mono",monospace;padding:8px 12px;border-radius:999px;border:1.5px solid #3a4a62;background:#151f2e;color:#e9edf3;cursor:pointer}
+.seg button.on{background:#f2c14e;color:#0f1b2d;border-color:#f2c14e}
+.pane input[type=range]{width:100%;accent-color:#f2c14e}
+.pane input[type=number]{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px "IBM Plex Mono",monospace}
+.pane label{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
+.pane .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pane .out{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;margin-top:6px;gap:10px}
+.pane .big{font:600 26px "IBM Plex Mono",monospace;white-space:nowrap}
+.pane svg{width:100%;height:auto;display:block;margin-top:10px}
+.pane .msg{background:#151f2e;border-radius:10px;padding:10px 12px;font-size:15.5px;margin-top:10px}
+.hero .art{margin-top:10px}
+.hero .art svg{width:100%;height:auto;display:block}
+.mini4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mini4>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mini4 h3{font-size:15px}
+.mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
+.formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 26 L20 14 L25 21 L29 11 L33 20 L38 11 L41 21 L46 15 L47 27 Q32 19 17 26Z" fill="var(--hair)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26.5" cy="31" r="2" fill="#151515"/><circle cx="37.5" cy="31" r="2" fill="#151515"/>
+    <path d="M26 37 Q32 42 38 37" stroke="#151515" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol><symbol id="guru" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--red)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 30 Q16 16 32 15 Q48 16 47 30 Q44 21 32 21 Q20 21 17 30Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/><circle cx="38" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/>
+    <line x1="30.5" y1="30" x2="33.5" y2="30" stroke="#151515" stroke-width="2"/>
+    <circle cx="26" cy="30" r="1.5" fill="#151515"/><circle cx="38" cy="30" r="1.5" fill="#151515"/>
+    <path d="M25 37 Q32 34 39 37 Q32 40 25 37Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <path d="M28 41 Q32 43 36 41" stroke="#151515" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </symbol></svg>
+<div class="wrap">
+<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span></header>
+<section class="hero">
+ <div class="kick">Foundations · 03</div>
+ <h1>The Call Option</h1>
+ <p>The right to buy. What the buyer can win, what the seller can lose, and where they meet.</p>
+ <div class="art"><svg viewBox="0 0 320 120" aria-hidden="true"><line x1="22" y1="85.8" x2="298" y2="85.8" stroke="#3a4a62" stroke-dasharray="4 4"/><line x1="144.7" y1="22" x2="144.7" y2="98" stroke="#3a4a62" stroke-width="1"/><text x="144.7" y="114" fill="#9aa6b8" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">25,100</text><line x1="169.2" y1="22" x2="169.2" y2="98" stroke="#3a4a62" stroke-width="1"/><text x="169.2" y="114" fill="#9aa6b8" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">BE</text><polyline points="22.0,98.0 23.4,98.0 24.8,98.0 26.1,98.0 27.5,98.0 28.9,98.0 30.3,98.0 31.7,98.0 33.0,98.0 34.4,98.0 35.8,98.0 37.2,98.0 38.6,98.0 39.9,98.0 41.3,98.0 42.7,98.0 44.1,98.0 45.5,98.0 46.8,98.0 48.2,98.0 49.6,98.0 51.0,98.0 52.4,98.0 53.7,98.0 55.1,98.0 56.5,98.0 57.9,98.0 59.3,98.0 60.6,98.0 62.0,98.0 63.4,98.0 64.8,98.0 66.2,98.0 67.5,98.0 68.9,98.0 70.3,98.0 71.7,98.0 73.1,98.0 74.4,98.0 75.8,98.0 77.2,98.0 78.6,98.0 80.0,98.0 81.3,98.0 82.7,98.0 84.1,98.0 85.5,98.0 86.9,98.0 88.2,98.0 89.6,98.0 91.0,98.0 92.4,98.0 93.8,98.0 95.1,98.0 96.5,98.0 97.9,98.0 99.3,98.0 100.7,98.0 102.0,98.0 103.4,98.0 104.8,98.0 106.2,98.0 107.6,98.0 108.9,98.0 110.3,98.0 111.7,98.0 113.1,98.0 114.5,98.0 115.8,98.0 117.2,98.0 118.6,98.0 120.0,98.0 121.4,98.0 122.7,98.0 124.1,98.0 125.5,98.0 126.9,98.0 128.3,98.0 129.6,98.0 131.0,98.0 132.4,98.0 133.8,98.0 135.2,98.0 136.5,98.0 137.9,98.0 139.3,98.0 140.7,98.0 142.1,98.0 143.4,98.0 144.8,97.9 146.2,97.2 147.6,96.6 149.0,95.9 150.3,95.2 151.7,94.5 153.1,93.8 154.5,93.1 155.9,92.5 157.2,91.8 158.6,91.1 160.0,90.4 161.4,89.7 162.8,89.0 164.1,88.3 165.5,87.7 166.9,87.0 168.3,86.3 169.7,85.6 171.0,84.9 172.4,84.2 173.8,83.6 175.2,82.9 176.6,82.2 177.9,81.5 179.3,80.8 180.7,80.1 182.1,79.5 183.5,78.8 184.8,78.1 186.2,77.4 187.6,76.7 189.0,76.0 190.4,75.4 191.7,74.7 193.1,74.0 194.5,73.3 195.9,72.6 197.3,71.9 198.6,71.2 200.0,70.6 201.4,69.9 202.8,69.2 204.2,68.5 205.5,67.8 206.9,67.1 208.3,66.5 209.7,65.8 211.1,65.1 212.4,64.4 213.8,63.7 215.2,63.0 216.6,62.4 218.0,61.7 219.3,61.0 220.7,60.3 222.1,59.6 223.5,58.9 224.9,58.3 226.2,57.6 227.6,56.9 229.0,56.2 230.4,55.5 231.8,54.8 233.1,54.1 234.5,53.5 235.9,52.8 237.3,52.1 238.7,51.4 240.0,50.7 241.4,50.0 242.8,49.4 244.2,48.7 245.6,48.0 246.9,47.3 248.3,46.6 249.7,45.9 251.1,45.3 252.5,44.6 253.8,43.9 255.2,43.2 256.6,42.5 258.0,41.8 259.4,41.2 260.7,40.5 262.1,39.8 263.5,39.1 264.9,38.4 266.3,37.7 267.6,37.0 269.0,36.4 270.4,35.7 271.8,35.0 273.2,34.3 274.5,33.6 275.9,32.9 277.3,32.3 278.7,31.6 280.1,30.9 281.4,30.2 282.8,29.5 284.2,28.8 285.6,28.2 287.0,27.5 288.3,26.8 289.7,26.1 291.1,25.4 292.5,24.7 293.9,24.1 295.2,23.4 296.6,22.7 298.0,22.0" fill="none" stroke="#f2c14e" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+ <div class="tags"><span class="v">Core concept</span><span class="">Buyer + seller</span><span class="">Calculator</span></div>
+</section>
+<nav class="rf"><span>Read first</span><a href="../what-is-an-option/">#2 What Is an Option?</a></nav><div class="tldr"><h3>In 20 seconds</h3><ul><li>A call gives the buyer the <b>right to buy</b> at the strike price. It gains when Nifty rises above the strike.<a class="ref" href="#s1">[1]</a></li><li>The buyer&#8217;s loss is capped at the premium paid. The gain has no fixed ceiling.</li><li>The seller collects the premium, but the loss grows without limit as Nifty rises.</li><li>Breakeven at expiry = <b>strike + premium</b>.<a class="ref" href="#s1">[1]</a></li></ul></div><section class="step"><div class="hd"><span class="n">01</span><h2>The buyer&#8217;s view</h2></div>
+ <p>Nifty is at <b>25,000</b>. You think it will rise this week, so you buy the <b>25,100 CE</b> at an invented price of <b>₹80</b>. One lot is 65 units,<a class="ref" href="#s2">[2]</a> so you pay 80 × 65 = <b>₹5,200</b>.</p>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>What exactly did I buy?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>The right to buy Nifty at 25,100 on expiry day. Since index options are settled in cash, you&#8217;ll actually just receive whatever Nifty is above 25,100, in rupees.<a class="ref" href="#s3">[3]</a></p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <div class="scn"><div class="sc r"><span class="x">24,800</span><p><b>Nifty falls.</b> Below the strike, the call is worth nothing: <b class="nw">−₹5,200</b>.</p></div><div class="sc r"><span class="x">25,100</span><p><b>Nifty ends at the strike.</b> Still worth nothing: <b class="nw">−₹5,200</b>.</p></div><div class="sc a"><span class="x">25,180</span><p><b>Up 180.</b> Worth 80, exactly what you paid: <b class="nw">₹0</b>.</p></div><div class="sc g"><span class="x">25,300</span><p><b>Up 300.</b> Worth 200, minus 80: <b class="nw">+₹7,800</b>.</p></div><div class="sc g"><span class="x">25,500</span><p><b>Up 500.</b> Worth 400, minus 80: <b class="nw">+₹20,800</b>.</p></div></div>
+ <p>All for one lot, before charges (our arithmetic).</p>
+</section><section class="step"><div class="hd"><span class="n">02</span><h2>The one rule to remember</h2></div>
+ <div class="formula">Call value at expiry = Nifty − strike<br>(or zero, whichever is higher)</div>
+ <p>That difference is the call&#8217;s <b>intrinsic value</b>, and it can never be negative.<a class="ref" href="#s4">[4]</a> Your profit is that value minus the premium you paid. So your breakeven is the strike plus the premium: 25,100 + 80 = <b>25,180</b>.<a class="ref" href="#s1">[1]</a></p>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>So Nifty rising isn&#8217;t enough. It has to rise past 25,180.</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>And it has to do it by expiry. A call buyer needs three things: the right direction, a big enough move, and the right timing.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+</section><section class="pane"><h2>Try it yourself</h2><div class="seg" id="cflip"><button class="on" data-v="1">I&#8217;m the buyer</button><button data-v="-1">I&#8217;m the seller</button></div><div class="seg" id="cmode"><button data-v="exp">At expiry</button><button data-v="month">1 month before expiry</button></div><div id="crows"></div><label>Nifty: <span class="num" id="cxv"></span></label><input type="range" id="cx" min="0" max="100000" step="10" value="25000"><div id="ctm" style="display:none"><label>Days left to expiry: <span class="num" id="cdv"></span></label><input type="range" id="cd" min="0" max="30" step="1" value="30" style="direction:rtl"></div><div class="out"><span>Profit / loss</span><span class="big" id="cpl"></span></div><svg id="cch" viewBox="0 0 340 170" aria-label="Payoff chart"></svg><div class="sm" id="cleg" style="margin-top:4px"></div><div class="sm" style="margin-top:2px">Tip: drag your finger or mouse along the chart to read the values.</div><div class="msg" id="cmsg"></div><p class="sm">One lot of 65, before charges. &#8220;At expiry&#8221; uses this article&#8217;s invented prices. &#8220;1 month before expiry&#8221; reprices every option with a standard model (30 days left, volatility held steady at 12%), so its costs differ. A learning tool, not trading advice.</p></section><p style="font-size:15.5px"><b>Tap &#8220;1 month before expiry&#8221;</b> to see the position as it really trades: the blue line is today, the green line is any day you pick, and the yellow line is expiry. The sharp corners of the expiry diagram only appear on the last day; before that, time value rounds them off (#8, #13).</p><section class="step"><div class="hd"><span class="n">03</span><h2>The seller&#8217;s view</h2></div>
+ <p>Someone sold you that call. They collected your ₹5,200 upfront and keep it all if Nifty ends at or below 25,100.<a class="ref" href="#s1">[1]</a></p>
+ <div class="tiles"><div class="tile g"><div class="l">Seller max profit</div><div class="v">₹5,200</div><div class="f">the premium, if Nifty ≤ 25,100</div></div><div class="tile r"><div class="l">Seller max loss</div><div class="v">No limit</div><div class="f">grows ₹65 for every point above 25,180</div></div><div class="tile a"><div class="l">Breakeven</div><div class="v">25,180</div><div class="f">same point as the buyer</div></div><div class="tile "><div class="l">Buyer pays</div><div class="v">₹5,200</div><div class="f">80 × 65</div></div></div>
+ <p>At 25,500, the seller is down <b>₹20,800</b>, exactly what the buyer made. At 26,000, the loss is <b>₹53,300</b> (our arithmetic). Because the risk is open-ended, exchanges charge sellers margin, and SEBI added an extra margin on short options.<a class="ref" href="#s5">[5]</a> Article #19 explains margin.</p>
+ <div class="chat b"><p><b>Prof. Bolt</b>Tap &#8216;I&#8217;m the seller&#8217; in the calculator above and drag Nifty upward. Watch how the loss keeps going.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+</section><section class="step"><div class="hd"><span class="n">04</span><h2>Why calls tempt people</h2></div>
+ <p>One lot controls 25,000 × 65 = <b>₹16,25,000</b> of Nifty, yet the call costs ₹5,200 (our arithmetic). That is leverage.</p>
+ <div class="two">
+  <div><h3>When it works</h3>Nifty rises 1.2% to 25,300. Your ₹5,200 becomes ₹13,000: a gain of 150%.</div>
+  <div><h3>When it doesn&#8217;t</h3>Nifty doesn&#8217;t move. Your ₹5,200 becomes zero: a loss of 100%.</div>
+ </div>
+ <p>Both figures are our arithmetic from the invented prices. A small move in Nifty becomes a big move in your money, in both directions.</p>
+</section><section class="step"><div class="hd"><span class="n">05</span><h2>You don&#8217;t have to wait for expiry</h2></div>
+ <p>Everything above is about expiry day. Before then, the call has a market price that changes every second, and you can sell it at any time. Nifty options can be <b>exercised</b> only at expiry, because they are European-style,<a class="ref" href="#s6">[6]</a> but selling the option itself is always possible while the market is open.</p>
+ <p>Why does that price move before expiry? Partly Nifty, partly time left, partly expected volatility. That is #8 (intrinsic vs time value) and #11 (what moves an option&#8217;s price).</p>
+</section><section class="risk"><h2>What can go wrong</h2><ul><li><b>For buyers:</b> most of the outcomes above lose money. Nifty can rise and you still lose, if it doesn&#8217;t rise past breakeven.</li><li><b>For sellers:</b> one sharp rally can wipe out many months of small premiums. There is no ceiling on the loss.</li><li><b>Charges:</b> brokerage, taxes and fees come out of every trade, win or lose. See #20.</li></ul></section><a class="next" href="../put-option/"><small>Up next · Foundations 04</small><span>The Put Option</span></a><section class="step gloss"><div class="hd"><span class="n">06</span><h2>Words to know</h2></div><dl><dt>Call (CE)</dt><dd>The right to buy at the strike by expiry.</dd><dt>Long call</dt><dd>Having bought a call.</dd><dt>Short call</dt><dd>Having sold (written) a call.</dd><dt>Intrinsic value</dt><dd>For a call, Nifty minus strike, or zero.</dd><dt>Breakeven</dt><dd>For a call buyer, strike plus premium.</dd><dt>Leverage</dt><dd>Controlling a large position with a small amount of money.</dd></dl></section>
+<p class="note">This article is for learning only. It is not investment advice or a recommendation to trade, and the author is not a SEBI-registered investment adviser. Every option price in this series is invented for teaching, with Nifty fixed at 25,000. Read the exchange&#8217;s risk disclosures before you trade.</p>
+<section class="src"><h3>Sources</h3><ol>
+<li id="s1">Zerodha Varsity, broker education chapter: <a href="https://zerodha.com/varsity/chapter/call-option-basics/">Call Option Basics</a> (right but not obligation; premium; seller's obligation).</li>
+<li id="s2">Zerodha Marketintel, broker bulletin quoting NSE circular: <a href="https://zerodha.com/marketintel/bulletin/429705/revision-in-lot-size-of-index-derivative-contracts-from-december-30-2025">Revision in lot size of index derivative contracts</a> (Nifty lot 75 → 65 from January 2026 contracts; lot sizes are reviewed periodically, so check the current one).</li>
+<li id="s3">Zerodha Support, broker policy page: <a href="https://support.zerodha.com/category/trading-and-markets/trading-faqs/f-otrading/articles/policy-on-physical-settlement">Policy on physical settlement of equity derivatives</a> (index contracts cash-settled; ITM stock options need delivery; OTM options expire worthless).</li>
+<li id="s4">Zerodha Varsity, broker education chapter: <a href="https://zerodha.com/varsity/chapter/moneyness-of-an-option-contract/">Moneyness of an Option Contract</a> (intrinsic value formulas; ITM, ATM, OTM).</li>
+<li id="s5">Business Standard, newspaper, 1 Oct 2024: <a href="https://www.business-standard.com/amp/markets/news/sebi-announces-six-key-changes-to-curb-speculation-in-derivatives-trading-124100101316_1.html">Sebi rolls out 6 measures to rein in F&amp;O speculation</a> (contract size ₹15–20 lakh; upfront premium from buyers; extra margin on short options).</li>
+<li id="s6">NSE (National Stock Exchange of India), exchange website: <a href="https://www.nseindia.in/static/products-services/equity-derivatives-nifty50">Nifty 50 index options — contract specifications</a> (European-style CE/PE; Tuesday expiries; strike interval of 50; price step ₹0.05).</li>
+<li>Our arithmetic: the scenarios, breakeven, contract value, percentage returns and seller losses are calculated from the invented 25,100 CE price of ₹80.</li>
+</ol></section>
+<p class="foot">srini.presents · Options · for curious grown-ups</p>
+</div>
+<script>
+function optLegs(o){
+ const $=id=>document.getElementById(o.p+id);
+ const LOT=o.lot||65, IV0=o.iv||0.12, DAYS=o.days||30;
+ const f=n=>(n<0?'−':n>0?'+':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+ function N(x){const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p;}
+ function bs(t,S,K,dd,iv){if(t==='S')return S;if(dd<=0)return t==='C'?Math.max(0,S-K):Math.max(0,K-S);const v=iv*Math.sqrt(dd/365),d1=Math.log(S/K)/v+v/2,c=S*N(d1)-K*N(d1-v);return t==='C'?c:c-S+K;}
+ let LO=0,HI=1;
+ let legs=JSON.parse(JSON.stringify(o.legs)), side=1, mode=o.mode||'exp', ref=o.ref||(o.lot>500?1000:25000);
+ function rows(){
+  let h='';legs.forEach((l,i)=>{const q=l.q||1,sd=l.s*side;
+   if(l.t==='S'){h+='<div class="row"><div><label>'+(sd>0?'Own':'Short')+' shares at ₹<input type="number" id="'+o.p+'k'+i+'" value="'+l.k+'" step="'+(o.kstep||10)+'"></label></div><div></div><div></div></div>';return;}
+   const lab=(sd>0?'Buy':'Sell')+(q!==1?' '+q+'×':'')+(l.t==='C'?' CE':' PE');
+   h+='<div class="row"><div><label>'+lab+' strike<input type="number" id="'+o.p+'k'+i+'" value="'+l.k+'" step="'+(o.kstep||50)+'"></label></div><div><label>'+(mode==='exp'?'Premium ₹':'Model price ₹')+'<input type="number" id="'+o.p+'p'+i+'" value="'+l.pr+'" step="1"'+(mode==='exp'?'':' readonly')+'></label></div><div></div></div>';});
+  $('rows').innerHTML=h;
+  legs.forEach((l,i)=>{const k=$('k'+i);k.addEventListener('input',()=>{l.k=+k.value;draw();});const pe=$('p'+i);if(pe)pe.addEventListener('input',()=>{if(mode==='exp'){l.pr=+pe.value;draw();}});});
+ }
+ function cur(){return legs.map(l=>({t:l.t,s:l.s*side,q:l.q||1,k:l.k,pr:l.t==='S'?l.k:(mode==='exp'?l.pr:bs(l.t,ref,l.k,DAYS,IV0))}));}
+ function val(L,x,dd,iv){return L.reduce((a,l)=>a+l.s*l.q*(bs(l.t,x,l.k,dd,iv)-l.pr),0)*LOT;}
+ function draw(){
+  const L=cur(),ks=L.map(l=>l.k),pd=mode==='exp'?o.pad:Math.max(o.pad,Math.round(ref*IV0*Math.sqrt(DAYS/365)*1.1/50)*50),lo=Math.min(...ks)-pd,hi=Math.max(...ks)+pd;$('x').min=lo;$('x').max=hi;const x=+$('x').value;
+  $('xv').textContent=x.toLocaleString('en-IN');
+  if(mode!=='exp'){legs.forEach((l,i)=>{const pe=$('p'+i);if(pe)pe.value=bs(l.t,ref,l.k,DAYS,IV0).toFixed(1);});}
+  const dl=mode==='exp'?0:+$('d').value, iv=IV0;
+  if(mode!=='exp'){$('dv').textContent=dl===0?'0 (expiry)':dl;}
+  const st=o.step||5;const xs=[];for(let t=lo;t<=hi;t+=st)xs.push(t);
+  const yE=xs.map(t=>val(L,t,0,iv));
+  const curves=[{y:yE,c:'#f2c14e',w:3,lab:'At expiry'}];
+  if(mode!=='exp'){curves.unshift({y:xs.map(t=>val(L,t,DAYS,IV0)),c:'#7fa6ff',w:2.5,lab:'Today ('+DAYS+' days left)'});
+   if(dl>0&&dl<DAYS)curves.push({y:xs.map(t=>val(L,t,dl,iv)),c:'#3ccf94',w:2.5,lab:dl+' days left'});}
+  const v=val(L,x,dl,iv),el=$('pl');el.textContent=f(v);el.style.color=v>=0?'#3ccf94':'#ff7a70';
+  const net=L.reduce((a,l)=>a-l.s*l.q*l.pr,0)*LOT;
+  const mx=Math.max(...yE),mn=Math.min(...yE),span=hi-lo;
+  const farHi=val(L,hi+span*20,0,iv),farLo=val(L,Math.max(1,lo-span*20),0,iv);
+  const mp=farHi>mx+1?'no fixed limit':(farLo>mx+1?'large (if it crashes)':f(mx)),ml=farHi<mn-1?'no fixed limit':(farLo<mn-1?'large (if it crashes)':f(mn));
+  const be=[];for(let i=1;i<xs.length;i++){if((yE[i-1]<0)!==(yE[i]<0))be.push(Math.round(xs[i-1]+(0-yE[i-1])/(yE[i]-yE[i-1])*st));}
+  if(mode==='exp'){$('msg').innerHTML=(net>=0?'Net credit ':'Net debit ')+'₹'+Math.abs(Math.round(net)).toLocaleString('en-IN')+' · Max profit <b>'+mp+'</b> · Max loss <b>'+ml+'</b> · Breakeven '+(be.length?be.map(b=>b.toLocaleString('en-IN')).join(' / '):'none in range');}
+  else{const vE=val(L,x,0,iv);$('msg').innerHTML='Model cost with '+DAYS+' days left: '+(net>=0?'net credit ':'net debit ')+'₹'+Math.abs(Math.round(net)).toLocaleString('en-IN')+'. With '+(dl===0?'no':dl)+' days left at '+x.toLocaleString('en-IN')+': <b>'+f(v)+'</b>; the expiry line says '+f(vE)+'. Before expiry the curve is smooth because time value is still in the price.';}
+  let all=[];curves.forEach(c=>all=all.concat(c.y));const top=Math.max(...all,1),bot=Math.min(...all,-1);
+  const W=340,H=170,P=20,sx=t=>P+(t-lo)/(hi-lo)*(W-2*P),sy=y=>P+(top-y)/(top-bot)*(H-2*P);
+  let h='<line x1="'+P+'" y1="'+sy(0)+'" x2="'+(W-P)+'" y2="'+sy(0)+'" stroke="#3a4a62" stroke-dasharray="4 4"/>';
+  curves.forEach(c=>{h+='<polyline points="'+xs.map((t,i)=>sx(t).toFixed(1)+','+sy(c.y[i]).toFixed(1)).join(' ')+'" fill="none" stroke="'+c.c+'" stroke-width="'+c.w+'" stroke-linejoin="round"/>';});
+  let lastX=-99;[...new Set(ks)].sort((a,b)=>a-b).forEach(k=>{const X=sx(k);if(X-lastX>=38){h+='<text x="'+X+'" y="'+(H-5)+'" fill="#9aa6b8" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">'+k+'</text>';lastX=X;}});
+  h+='<line x1="'+sx(x)+'" y1="'+P+'" x2="'+sx(x)+'" y2="'+(H-P)+'" stroke="#e9edf3" stroke-width="1"/>';
+  const tips=curves.map(c=>{const vv=c===curves[curves.length-1]&&mode==='exp'?val(L,x,0,iv):(c.lab.indexOf('Today')===0?val(L,x,DAYS,IV0):(c.lab==='At expiry'?val(L,x,0,iv):val(L,x,dl,iv)));h+='<circle cx="'+sx(x)+'" cy="'+sy(vv)+'" r="4" fill="'+c.c+'"/>';return {c:c.c,t:f(vv)};});
+  const bw=118,bh=16+tips.length*14,bx=sx(x)>W/2?sx(x)-bw-8:sx(x)+8,by=P;
+  h+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="6" fill="#0b1320" stroke="#3a4a62" opacity="0.94"/>'+
+   '<text x="'+(bx+8)+'" y="'+(by+13)+'" fill="#e9edf3" font-size="10.5" font-family="IBM Plex Mono">Nifty '+x.toLocaleString('en-IN')+'</text>'+
+   tips.map((tp,i)=>'<text x="'+(bx+8)+'" y="'+(by+27+i*14)+'" fill="'+tp.c+'" font-size="10.5" font-family="IBM Plex Mono">'+tp.t+'</text>').join('');
+  $('ch').innerHTML=h;LO=lo;HI=hi;
+  $('leg').innerHTML=curves.map(c=>'<span style="color:'+c.c+'">━ '+c.lab+'</span>').join(' &nbsp; ');
+ }
+ function setMode(m){mode=m;document.querySelectorAll('#'+o.p+'mode button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('tm').style.display=m==='exp'?'none':'block';rows();draw();}
+ document.querySelectorAll('#'+o.p+'mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.v)));
+ if(o.flip)document.querySelectorAll('#'+o.p+'flip button').forEach(b=>b.addEventListener('click',()=>{side=+b.dataset.v;document.querySelectorAll('#'+o.p+'flip button').forEach(x=>x.classList.toggle('on',x===b));rows();draw();}));
+ if(o.presets)document.querySelectorAll('#'+o.p+'pre button').forEach(b=>b.addEventListener('click',()=>{legs=JSON.parse(JSON.stringify(o.presets[+b.dataset.v].legs));document.querySelectorAll('#'+o.p+'pre button').forEach(x=>x.classList.toggle('on',x===b));rows();draw();}));
+ ['x','d'].forEach(i=>$(i).addEventListener('input',draw));
+ const svg=$('ch');svg.style.touchAction='pan-y';svg.style.cursor='crosshair';
+ const mv=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*340,st=o.step||5;let t=LO+(px-20)/300*(HI-LO);t=Math.max(LO,Math.min(HI,Math.round(t/st)*st));$('x').value=t;draw();};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);
+ setMode(mode);
+}
+optLegs({"p": "c", "pad": 500, "lot": 65, "step": 5, "kstep": 50, "iv": 0.12, "days": 30, "mode": "exp", "ref": 25000, "flip": true, "legs": [{"t": "C", "s": 1, "k": 25100, "pr": 80}]});</script>
+</body></html>

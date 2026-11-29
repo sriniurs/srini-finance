@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITM, ATM, OTM — Options with Zappy &amp; Bolt</title>
+<meta name="description" content="In the money, at the money, out of the money. Zappy and Prof. Bolt explain moneyness for calls and puts with Nifty at 25,000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--paper:#f6f4ee;--card:#fff;--line:#d9d4c7;--grid:#e8e3d6;--mint:#0f8a5f;--mintbg:#e3f4ec;--coral:#d6453d;--coralbg:#fbe6e3;--amber:#e7a81c;--blue:#2453a6;--muted:#5d6675}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf3;--paper:#0d141f;--card:#151f2e;--line:#2a3646;--grid:#1a2533;--mint:#3ccf94;--mintbg:#123327;--coral:#ff7a70;--coralbg:#3a1c1b;--amber:#f2c14e;--blue:#7fa6ff;--muted:#9aa6b8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 Inter,system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
+.num{font-family:"IBM Plex Mono",monospace}
+/* masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.mast img{height:42px;width:auto}
+.mast .sec{font:700 13px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);padding:6px 9px;border-radius:6px}
+/* hero */
+.hero{background:#0f1b2d;color:#f6f4ee;border-radius:18px;padding:26px 22px 22px;position:relative;overflow:hidden}
+.hero .kick{font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#f2c14e;text-transform:uppercase}
+.hero h1{font-size:34px;margin:12px 0 10px}
+.hero p{margin:0 0 16px;color:#c9d2df}
+.hero svg.mini{width:100%;height:auto;display:block;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font:600 12px/1 "IBM Plex Mono",monospace;padding:7px 9px;border-radius:999px;background:#1d2c44;color:#e9edf3}
+.tags span.v{background:#f2c14e;color:#0f1b2d}
+/* tldr */
+.tldr{margin:18px 0;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
+.tldr h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.tldr ul{margin:0;padding-left:20px}
+/* steps */
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:18px 0}
+.step .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.step .n{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 16px "IBM Plex Mono",monospace}
+.step h2{font-size:24px}
+.step p{margin:10px 0}
+/* chat */
+.chat{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.chat .av{--skin:#e3a877;--hair:#1a1a1a;--blue:#1f7ad1;--grey:#b9bec4;--red:#e63946;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.chat p{margin:0;padding:10px 13px;border-radius:14px;font-size:16.5px;line-height:1.5}
+.chat p b{display:block;font:700 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.chat.z p{background:#e6eefc;color:#0f1b2d;border-top-left-radius:4px}
+.chat.b{justify-content:flex-end}
+.chat.b p{background:#fdf0d8;color:#0f1b2d;border-top-right-radius:4px}
+@media (prefers-color-scheme:dark){.chat.z p{background:#1c2b47;color:#e9edf3}.chat.b p{background:#3a2f17;color:#f6efe0}}
+/* legs */
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.leg{border-radius:12px;padding:12px;border:2px solid}
+.leg.sell{border-color:var(--coral);background:var(--coralbg)}
+.leg.buy{border-color:var(--mint);background:var(--mintbg)}
+.leg .t{font:700 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.leg .k{font:600 22px/1.3 "IBM Plex Mono",monospace;margin:6px 0 2px}
+.leg small{color:var(--muted);font-size:14px}
+.net{text-align:center;font:600 16px "IBM Plex Mono",monospace;padding:10px;border:2px dashed var(--line);border-radius:12px}
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line)}
+.tile .l{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:600 22px/1.3 "IBM Plex Mono",monospace;margin-top:4px}
+.tile .f{font-size:13px;color:var(--muted)}
+.tile.g .v{color:var(--mint)} .tile.r .v{color:var(--coral)} .tile.a .v{color:var(--amber)}
+/* scenarios */
+.scn{display:grid;gap:10px;margin:12px 0}
+.sc{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;border-radius:12px;padding:12px;border-left:6px solid}
+.sc .x{font:600 18px "IBM Plex Mono",monospace}
+.sc.g{border-color:var(--mint);background:var(--mintbg)} .sc.a{border-color:var(--amber);background:var(--paper)} .sc.r{border-color:var(--coral);background:var(--coralbg)}
+.sc p{margin:0;font-size:16px}
+/* calculator */
+.calc{background:#0f1b2d;color:#e9edf3;border-radius:16px;padding:18px;margin:18px 0}
+.calc h2{font-size:22px;color:#f2c14e}
+.calc .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.calc label{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
+.calc input[type=number]{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px "IBM Plex Mono",monospace}
+.calc input[type=range]{width:100%;accent-color:#f2c14e}
+.calc .out{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;margin-top:6px}
+.calc .pl{font-size:26px;font-weight:600}
+.calc svg{width:100%;height:auto;display:block;margin-top:10px}
+@media (max-width:420px){.calc .row{grid-template-columns:1fr 1fr}}
+/* risk */
+.risk{border:2px solid var(--coral);border-radius:16px;padding:18px;margin:18px 0;background:var(--card)}
+.risk h2{font-size:22px;color:var(--coral)}
+.risk ul{padding-left:20px;margin:8px 0}
+.risk li{margin:6px 0}
+.gloss dl{margin:0} .gloss dt{font:600 15px "IBM Plex Mono",monospace;margin-top:10px} .gloss dd{margin:2px 0 0;color:var(--muted);font-size:16px}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+.src ol{padding-left:20px;font-size:15px} .src li{margin:6px 0;word-break:break-word}
+.src a,.ref{color:var(--blue)} .ref{font-size:13px;text-decoration:none;vertical-align:super}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+
+@media (prefers-color-scheme:dark){.mast img{background:#f6f4ee;border-radius:12px;padding:5px 10px;height:46px}}
+
+.nw{white-space:nowrap}
+.rf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+.rf span{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rf a{font:600 13px/1.2 Inter,sans-serif;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:7px 11px}
+.next{display:block;text-decoration:none;color:var(--paper);background:var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0}
+.next small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.next span{display:block;font:700 22px/1.25 "Space Grotesk",sans-serif;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.two>div{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line);font-size:15.5px}
+.two h3{font-size:15px;margin-bottom:6px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tbl table{border-collapse:collapse;width:100%;font:500 14.5px/1.35 "IBM Plex Mono",monospace}
+.tbl th,.tbl td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl.wide th,.tbl.wide td{white-space:nowrap}
+.tbl th{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.tbl td.k{font-weight:600;background:var(--paper)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .itm{background:#fff4cc}
+@media (prefers-color-scheme:dark){.tbl .itm{background:#3a3216}}
+.lab{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pane{background:#0f1b2d;color:#e9edf3;border-radius:16px;padding:18px;margin:18px 0}
+.pane h2{font-size:22px;color:#f2c14e}
+.pane p{margin:8px 0}
+.pane .sm{font-size:13px;color:#9aa6b8;margin:6px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.seg button{font:600 13px "IBM Plex Mono",monospace;padding:8px 12px;border-radius:999px;border:1.5px solid #3a4a62;background:#151f2e;color:#e9edf3;cursor:pointer}
+.seg button.on{background:#f2c14e;color:#0f1b2d;border-color:#f2c14e}
+.pane input[type=range]{width:100%;accent-color:#f2c14e}
+.pane input[type=number]{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px "IBM Plex Mono",monospace}
+.pane label{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
+.pane .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pane .out{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;margin-top:6px;gap:10px}
+.pane .big{font:600 26px "IBM Plex Mono",monospace;white-space:nowrap}
+.pane svg{width:100%;height:auto;display:block;margin-top:10px}
+.pane .msg{background:#151f2e;border-radius:10px;padding:10px 12px;font-size:15.5px;margin-top:10px}
+.hero .art{margin-top:10px}
+.hero .art svg{width:100%;height:auto;display:block}
+.mini4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mini4>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mini4 h3{font-size:15px}
+.mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
+.formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 26 L20 14 L25 21 L29 11 L33 20 L38 11 L41 21 L46 15 L47 27 Q32 19 17 26Z" fill="var(--hair)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26.5" cy="31" r="2" fill="#151515"/><circle cx="37.5" cy="31" r="2" fill="#151515"/>
+    <path d="M26 37 Q32 42 38 37" stroke="#151515" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol><symbol id="guru" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--red)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 30 Q16 16 32 15 Q48 16 47 30 Q44 21 32 21 Q20 21 17 30Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/><circle cx="38" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/>
+    <line x1="30.5" y1="30" x2="33.5" y2="30" stroke="#151515" stroke-width="2"/>
+    <circle cx="26" cy="30" r="1.5" fill="#151515"/><circle cx="38" cy="30" r="1.5" fill="#151515"/>
+    <path d="M25 37 Q32 34 39 37 Q32 40 25 37Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <path d="M28 41 Q32 43 36 41" stroke="#151515" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </symbol></svg>
+<div class="wrap">
+<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span></header>
+<section class="hero">
+ <div class="kick">Foundations · 07</div>
+ <h1>ITM, ATM, OTM</h1>
+ <p>In, at or out of the money. One question tells you which, for calls and for puts.</p>
+ <div class="art"><svg viewBox="0 0 320 100"><line x1="14" y1="56" x2="306" y2="56" stroke="#3a4a62" stroke-width="3"/>
+<g font-family="IBM Plex Mono" font-size="10" text-anchor="middle" fill="#9aa6b8"><circle cx="40" cy="56" r="7" fill="#3ccf94"/><text x="40" y="84">24800</text><circle cx="100" cy="56" r="7" fill="#3ccf94"/><text x="100" y="84">24900</text><circle cx="160" cy="56" r="7" fill="#f2c14e"/><text x="160" y="84">25000</text><circle cx="220" cy="56" r="7" fill="#ff7a70"/><text x="220" y="84">25100</text><circle cx="280" cy="56" r="7" fill="#ff7a70"/><text x="280" y="84">25200</text></g>
+<path d="M160 18v28" stroke="#f2c14e" stroke-width="2"/><text x="160" y="14" fill="#f2c14e" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">NIFTY 25,000</text>
+<text x="70" y="36" fill="#3ccf94" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">calls ITM</text><text x="250" y="36" fill="#ff7a70" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">calls OTM</text></svg></div>
+ <div class="tags"><span class="v">Basics</span><span class="">Pictures</span><span class="">Interactive</span></div>
+</section>
+<nav class="rf"><span>Read first</span><a href="../call-option/">#3 The Call Option</a><a href="../put-option/">#4 The Put Option</a><a href="../anatomy-of-an-option-contract/">#6 Anatomy of an Option Contract</a></nav><div class="tldr"><h3>In 20 seconds</h3><ul><li><b>In the money (ITM):</b> the option would be worth something if it expired right now.<a class="ref" href="#s1">[1]</a></li><li><b>At the money (ATM):</b> the strike closest to the current price.<a class="ref" href="#s1">[1]</a></li><li><b>Out of the money (OTM):</b> it would be worth nothing right now.<a class="ref" href="#s1">[1]</a></li><li>Calls and puts are opposite: a strike that is ITM for a call is OTM for a put.</li></ul></div><section class="step"><div class="hd"><span class="n">01</span><h2>One question decides it</h2></div>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>Everyone talks about ITM and OTM. What&#8217;s the simple test?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>Ask: if the option expired this very second, would it be worth anything? If yes, it&#8217;s in the money. If no, it&#8217;s out of the money. The strike nearest to Nifty is at the money.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <p>In terms of #3 and #4: an option is ITM when its intrinsic value is above zero, OTM when its intrinsic value is zero, and the strike closest to the spot price is ATM.<a class="ref" href="#s1">[1]</a></p>
+</section><section class="step"><div class="hd"><span class="n">02</span><h2>With Nifty at 25,000</h2></div>
+ <div class="tbl"><table><tr><th>Strike</th><th>Call (CE)</th><th>Put (PE)</th></tr><tr><td class="k">24,800</td><td>ITM</td><td>OTM</td></tr><tr><td class="k">24,900</td><td>ITM</td><td>OTM</td></tr><tr><td class="k">25,000</td><td>ATM</td><td>ATM</td></tr><tr><td class="k">25,100</td><td>OTM</td><td>ITM</td></tr><tr><td class="k">25,200</td><td>OTM</td><td>ITM</td></tr></table></div>
+ <div class="two">
+  <div><h3>Calls</h3>Strikes <b>below</b> 25,000 are ITM: the right to buy at 24,900 is worth 100 points today. Strikes <b>above</b> are OTM.<a class="ref" href="#s1">[1]</a></div>
+  <div><h3>Puts</h3>The mirror. Strikes <b>above</b> 25,000 are ITM: the right to sell at 25,100 is worth 100 points. Strikes <b>below</b> are OTM.<a class="ref" href="#s1">[1]</a></div>
+ </div>
+ <p>A memory trick: a call is ITM when the strike is <b>under</b> Nifty, a put is ITM when the strike is <b>over</b> Nifty.</p>
+</section><section class="pane" id="mn"><h2>Move Nifty and watch the labels</h2>
+ <label>Nifty now: <span class="num" id="mv">25,000</span></label>
+ <input type="range" id="ms" min="24700" max="25300" step="10" value="25000">
+ <div class="tbl" style="background:#151f2e;border-color:#2a3646;margin-top:12px"><table id="mt"></table></div>
+ <p class="sm">Green = ITM, amber = ATM, red = OTM. ATM is whichever strike is closest.</p>
+</section><section class="step"><div class="hd"><span class="n">03</span><h2>ITM is not the same as profit</h2></div>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>So if I buy an ITM option, I&#8217;m already winning?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>No. ITM means the option is worth something, not that you&#8217;ve made money. You paid more for it precisely because it&#8217;s ITM.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <p>Take the <b>24,900 CE</b> at an invented ₹185. It is ITM by 100 points. If Nifty is still at 25,000 on expiry day, the call is worth 100, so you lose 185 − 100 = 85 a unit, or <b>₹5,525</b> per lot (our arithmetic).</p>
+ <p>The extra ₹85 you paid above the 100 points is <b>time value</b>, the subject of #8.</p>
+</section><section class="step"><div class="hd"><span class="n">04</span><h2>Why the label matters</h2></div>
+ <div class="tbl"><table><tr><th></th><th>Deep OTM</th><th>ATM</th><th>ITM</th></tr>
+ <tr><td class="k">Price</td><td>Cheapest</td><td>Middle</td><td>Costliest</td></tr>
+ <tr><td class="k">Needs</td><td>A big move</td><td>A modest move</td><td>Nifty to hold</td></tr>
+ <tr><td class="k">Our CE example</td><td>25,200 @ ₹45</td><td>25,000 @ ₹125</td><td>24,800 @ ₹260</td></tr></table></div>
+ <p>ITM options cost more than OTM ones.<a class="ref" href="#s1">[1]</a> Cheap OTM options look tempting because the premium is small, but they need Nifty to travel further before they are worth anything at expiry.</p>
+ <div class="chat b"><p><b>Prof. Bolt</b>Moneyness also changes every second. A 50-point move in Nifty can turn an ATM option into an ITM or OTM one. The labels describe the present, not the future.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+</section><section class="risk"><h2>Common mix-ups</h2><ul><li><b>Treating ITM as a win.</b> You still need the option to be worth more at the end than you paid.</li><li><b>Treating OTM as cheap and safe.</b> Cheap options usually expire worthless. Low price is not low risk.</li><li><b>Mixing up calls and puts.</b> The same strike is ITM for one and OTM for the other.</li></ul></section><a class="next" href="../intrinsic-vs-time-value/"><small>Up next · Foundations 08</small><span>Intrinsic Value vs Time Value</span></a><section class="step gloss"><div class="hd"><span class="n">05</span><h2>Words to know</h2></div><dl><dt>ITM</dt><dd>In the money: has intrinsic value now.</dd><dt>ATM</dt><dd>At the money: strike closest to the current price.</dd><dt>OTM</dt><dd>Out of the money: no intrinsic value now.</dd><dt>Deep ITM / OTM</dt><dd>Far from the current price on either side.</dd><dt>Moneyness</dt><dd>Where a strike sits relative to the current price.</dd></dl></section>
+<p class="note">This article is for learning only. It is not investment advice or a recommendation to trade, and the author is not a SEBI-registered investment adviser. Every option price in this series is invented for teaching, with Nifty fixed at 25,000. Read the exchange&#8217;s risk disclosures before you trade.</p>
+<section class="src"><h3>Sources</h3><ol>
+<li id="s1">Zerodha Varsity, broker education chapter: <a href="https://zerodha.com/varsity/chapter/moneyness-of-an-option-contract/">Moneyness of an Option Contract</a> (intrinsic value formulas; ITM, ATM, OTM).</li>
+<li>Our arithmetic: the ₹5,525 loss on the 24,900 CE is calculated from its invented price of ₹185 and a lot of 65.</li>
+</ol></section>
+<p class="foot">srini.presents · Options · for curious grown-ups</p>
+</div>
+<script>(function(){const K=[24800,24900,25000,25100,25200],s=document.getElementById('ms');
+const c={ITM:'#3ccf94',ATM:'#f2c14e',OTM:'#ff7a70'};
+function u(){const x=+s.value;document.getElementById('mv').textContent=x.toLocaleString('en-IN');
+let atm=K.reduce((a,k)=>Math.abs(k-x)<Math.abs(a-x)?k:a,K[0]);
+let h='<tr><th style="background:#0f1b2d;color:#9aa6b8">Strike</th><th style="background:#0f1b2d;color:#9aa6b8">Call</th><th style="background:#0f1b2d;color:#9aa6b8">Put</th></tr>';
+K.forEach(k=>{const ce=k===atm?'ATM':(k<x?'ITM':'OTM'),pe=k===atm?'ATM':(k>x?'ITM':'OTM');
+h+='<tr><td style="color:#e9edf3;border-color:#2a3646">'+k.toLocaleString('en-IN')+'</td><td style="color:'+c[ce]+';border-color:#2a3646;font-weight:600">'+ce+'</td><td style="color:'+c[pe]+';border-color:#2a3646;font-weight:600">'+pe+'</td></tr>';});
+document.getElementById('mt').innerHTML=h;}s.addEventListener('input',u);u();})();</script>
+</body></html>

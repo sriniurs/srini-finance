@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delta — Options with Zappy &amp; Bolt</title>
+<meta name="description" content="Speed and direction. Zappy and Prof. Bolt explain option delta: how far the premium moves when Nifty moves, for calls and puts, with Nifty at 25,000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--paper:#f6f4ee;--card:#fff;--line:#d9d4c7;--grid:#e8e3d6;--mint:#0f8a5f;--mintbg:#e3f4ec;--coral:#d6453d;--coralbg:#fbe6e3;--amber:#e7a81c;--blue:#2453a6;--muted:#5d6675}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf3;--paper:#0d141f;--card:#151f2e;--line:#2a3646;--grid:#1a2533;--mint:#3ccf94;--mintbg:#123327;--coral:#ff7a70;--coralbg:#3a1c1b;--amber:#f2c14e;--blue:#7fa6ff;--muted:#9aa6b8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 Inter,system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
+.num{font-family:"IBM Plex Mono",monospace}
+/* masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.mast img{height:42px;width:auto}
+.mast .sec{font:700 13px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);padding:6px 9px;border-radius:6px}
+/* hero */
+.hero{background:#0f1b2d;color:#f6f4ee;border-radius:18px;padding:26px 22px 22px;position:relative;overflow:hidden}
+.hero .kick{font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#f2c14e;text-transform:uppercase}
+.hero h1{font-size:34px;margin:12px 0 10px}
+.hero p{margin:0 0 16px;color:#c9d2df}
+.hero svg.mini{width:100%;height:auto;display:block;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font:600 12px/1 "IBM Plex Mono",monospace;padding:7px 9px;border-radius:999px;background:#1d2c44;color:#e9edf3}
+.tags span.v{background:#f2c14e;color:#0f1b2d}
+/* tldr */
+.tldr{margin:18px 0;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
+.tldr h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.tldr ul{margin:0;padding-left:20px}
+/* steps */
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:18px 0}
+.step .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.step .n{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 16px "IBM Plex Mono",monospace}
+.step h2{font-size:24px}
+.step p{margin:10px 0}
+/* chat */
+.chat{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.chat .av{--skin:#e3a877;--hair:#1a1a1a;--blue:#1f7ad1;--grey:#b9bec4;--red:#e63946;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.chat p{margin:0;padding:10px 13px;border-radius:14px;font-size:16.5px;line-height:1.5}
+.chat p b{display:block;font:700 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.chat.z p{background:#e6eefc;color:#0f1b2d;border-top-left-radius:4px}
+.chat.b{justify-content:flex-end}
+.chat.b p{background:#fdf0d8;color:#0f1b2d;border-top-right-radius:4px}
+@media (prefers-color-scheme:dark){.chat.z p{background:#1c2b47;color:#e9edf3}.chat.b p{background:#3a2f17;color:#f6efe0}}
+/* legs */
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.leg{border-radius:12px;padding:12px;border:2px solid}
+.leg.sell{border-color:var(--coral);background:var(--coralbg)}
+.leg.buy{border-color:var(--mint);background:var(--mintbg)}
+.leg .t{font:700 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.leg .k{font:600 22px/1.3 "IBM Plex Mono",monospace;margin:6px 0 2px}
+.leg small{color:var(--muted);font-size:14px}
+.net{text-align:center;font:600 16px "IBM Plex Mono",monospace;padding:10px;border:2px dashed var(--line);border-radius:12px}
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line)}
+.tile .l{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:600 22px/1.3 "IBM Plex Mono",monospace;margin-top:4px}
+.tile .f{font-size:13px;color:var(--muted)}
+.tile.g .v{color:var(--mint)} .tile.r .v{color:var(--coral)} .tile.a .v{color:var(--amber)}
+/* scenarios */
+.scn{display:grid;gap:10px;margin:12px 0}
+.sc{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;border-radius:12px;padding:12px;border-left:6px solid}
+.sc .x{font:600 18px "IBM Plex Mono",monospace}
+.sc.g{border-color:var(--mint);background:var(--mintbg)} .sc.a{border-color:var(--amber);background:var(--paper)} .sc.r{border-color:var(--coral);background:var(--coralbg)}
+.sc p{margin:0;font-size:16px}
+/* calculator */
+.calc{background:#0f1b2d;color:#e9edf3;border-radius:16px;padding:18px;margin:18px 0}
+.calc h2{font-size:22px;color:#f2c14e}
+.calc .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.calc label{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
+.calc input[type=number]{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px "IBM Plex Mono",monospace}
+.calc input[type=range]{width:100%;accent-color:#f2c14e}
+.calc .out{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;margin-top:6px}
+.calc .pl{font-size:26px;font-weight:600}
+.calc svg{width:100%;height:auto;display:block;margin-top:10px}
+@media (max-width:420px){.calc .row{grid-template-columns:1fr 1fr}}
+/* risk */
+.risk{border:2px solid var(--coral);border-radius:16px;padding:18px;margin:18px 0;background:var(--card)}
+.risk h2{font-size:22px;color:var(--coral)}
+.risk ul{padding-left:20px;margin:8px 0}
+.risk li{margin:6px 0}
+.gloss dl{margin:0} .gloss dt{font:600 15px "IBM Plex Mono",monospace;margin-top:10px} .gloss dd{margin:2px 0 0;color:var(--muted);font-size:16px}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+.src ol{padding-left:20px;font-size:15px} .src li{margin:6px 0;word-break:break-word}
+.src a,.ref{color:var(--blue)} .ref{font-size:13px;text-decoration:none;vertical-align:super}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+
+@media (prefers-color-scheme:dark){.mast img{background:#f6f4ee;border-radius:12px;padding:5px 10px;height:46px}}
+
+.nw{white-space:nowrap}
+.rf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+.rf span{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rf a{font:600 13px/1.2 Inter,sans-serif;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:7px 11px}
+.next{display:block;text-decoration:none;color:var(--paper);background:var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0}
+.next small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.next span{display:block;font:700 22px/1.25 "Space Grotesk",sans-serif;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.two>div{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line);font-size:15.5px}
+.two h3{font-size:15px;margin-bottom:6px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tbl table{border-collapse:collapse;width:100%;font:500 14.5px/1.35 "IBM Plex Mono",monospace}
+.tbl th,.tbl td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl.wide th,.tbl.wide td{white-space:nowrap}
+.tbl th{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.tbl td.k{font-weight:600;background:var(--paper)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .itm{background:#fff4cc}
+@media (prefers-color-scheme:dark){.tbl .itm{background:#3a3216}}
+.lab{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pane{background:#0f1b2d;color:#e9edf3;border-radius:16px;padding:18px;margin:18px 0}
+.pane h2{font-size:22px;color:#f2c14e}
+.pane p{margin:8px 0}
+.pane .sm{font-size:13px;color:#9aa6b8;margin:6px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.seg button{font:600 13px "IBM Plex Mono",monospace;padding:8px 12px;border-radius:999px;border:1.5px solid #3a4a62;background:#151f2e;color:#e9edf3;cursor:pointer}
+.seg button.on{background:#f2c14e;color:#0f1b2d;border-color:#f2c14e}
+.pane input[type=range]{width:100%;accent-color:#f2c14e}
+.pane input[type=number]{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px "IBM Plex Mono",monospace}
+.pane label{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
+.pane .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pane .out{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;margin-top:6px;gap:10px}
+.pane .big{font:600 26px "IBM Plex Mono",monospace;white-space:nowrap}
+.pane svg{width:100%;height:auto;display:block;margin-top:10px}
+.pane .msg{background:#151f2e;border-radius:10px;padding:10px 12px;font-size:15.5px;margin-top:10px}
+.hero .art{margin-top:10px}
+.hero .art svg{width:100%;height:auto;display:block}
+.mini4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mini4>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mini4 h3{font-size:15px}
+.mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
+.formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 26 L20 14 L25 21 L29 11 L33 20 L38 11 L41 21 L46 15 L47 27 Q32 19 17 26Z" fill="var(--hair)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26.5" cy="31" r="2" fill="#151515"/><circle cx="37.5" cy="31" r="2" fill="#151515"/>
+    <path d="M26 37 Q32 42 38 37" stroke="#151515" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol><symbol id="guru" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--red)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 30 Q16 16 32 15 Q48 16 47 30 Q44 21 32 21 Q20 21 17 30Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/><circle cx="38" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/>
+    <line x1="30.5" y1="30" x2="33.5" y2="30" stroke="#151515" stroke-width="2"/>
+    <circle cx="26" cy="30" r="1.5" fill="#151515"/><circle cx="38" cy="30" r="1.5" fill="#151515"/>
+    <path d="M25 37 Q32 34 39 37 Q32 40 25 37Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <path d="M28 41 Q32 43 36 41" stroke="#151515" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </symbol></svg>
+<div class="wrap">
+<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span></header>
+<section class="hero">
+ <div class="kick">Foundations · 12</div>
+ <h1>Delta</h1>
+ <p>How many rupees your option moves when Nifty moves one point, and in which direction.</p>
+ <div class="art"><svg viewBox="0 0 320 110"><rect x="22" y="37" width="34" height="59" rx="4" fill="#3ccf94"/><text x="39" y="31" fill="#e9edf3" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">0.74</text><text x="39" y="108" fill="#9aa6b8" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">24800</text><rect x="80" y="46" width="34" height="50" rx="4" fill="#3ccf94"/><text x="97" y="40" fill="#e9edf3" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">0.63</text><text x="97" y="108" fill="#9aa6b8" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">24900</text><rect x="138" y="56" width="34" height="40" rx="4" fill="#3ccf94"/><text x="155" y="50" fill="#e9edf3" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">0.50</text><text x="155" y="108" fill="#9aa6b8" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">25000</text><rect x="196" y="66" width="34" height="30" rx="4" fill="#3ccf94"/><text x="213" y="60" fill="#e9edf3" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">0.38</text><text x="213" y="108" fill="#9aa6b8" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">25100</text><rect x="254" y="75" width="34" height="21" rx="4" fill="#3ccf94"/><text x="271" y="69" fill="#e9edf3" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">0.26</text><text x="271" y="108" fill="#9aa6b8" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">25200</text></svg></div>
+ <div class="tags"><span class="v">Greeks</span><span class="">Delta</span><span class="">Interactive</span></div>
+</section>
+<nav class="rf"><span>Read first</span><a href="../itm-atm-otm/">#7 ITM, ATM, OTM</a><a href="../what-moves-an-option-price/">#11 What Moves an Option&#8217;s Price?</a></nav><div class="tldr"><h3>In 20 seconds</h3><ul><li><b>Delta</b> tells you roughly how many rupees the premium moves for a 1-point move in Nifty.<a class="ref" href="#s1">[1]</a></li><li>Calls have delta between 0 and 1; puts between −1 and 0.<a class="ref" href="#s1">[1]</a></li><li>Deep ITM options have delta near 1 (or −1), far OTM near 0, and ATM puts around −0.5.<a class="ref" href="#s1">[1]</a></li><li>Selling an option flips the sign of its delta.</li></ul></div><section class="step"><div class="hd"><span class="n">01</span><h2>Speed and direction</h2></div>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>If Nifty goes up 100, does my call go up 100?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>Only if it&#8217;s deep in the money. An at-the-money call moves roughly half as much: about 50. That half is its delta, 0.50. Delta tells you both direction and speed.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <p>Delta is how much an option&#8217;s value changes for a 1-point move in the underlying.<a class="ref" href="#s1">[1]</a> A call gains when Nifty rises, so its delta is positive. A put gains when Nifty falls, so its delta runs from −1 to 0.<a class="ref" href="#s1">[1]</a></p>
+</section><section class="step"><div class="hd"><span class="n">02</span><h2>Deltas across our chain</h2></div>
+ <p>Nifty at <b>25,000</b>, about four days to expiry. These deltas are <b>model estimates for our invented chain</b>, not live market data. Rupees are per lot of 65.</p>
+ <div class="tbl"><table><tr><th>Strike</th><th>CE Δ</th><th>₹ per point</th><th>PE Δ</th><th>₹ per point</th></tr><tr><td class="k">24,800</td><td>0.74</td><td>₹48</td><td>−0.26</td><td>₹17</td></tr><tr><td class="k">24,900</td><td>0.63</td><td>₹41</td><td>−0.37</td><td>₹24</td></tr><tr><td class="k">25,000</td><td>0.50</td><td>₹32</td><td>−0.50</td><td>₹32</td></tr><tr><td class="k">25,100</td><td>0.38</td><td>₹25</td><td>−0.62</td><td>₹40</td></tr><tr><td class="k">25,200</td><td>0.26</td><td>₹17</td><td>−0.74</td><td>₹48</td></tr></table></div>
+ <p>The pattern: in-the-money calls have deltas closer to 1, out-of-the-money ones closer to 0, and the same holds in reverse for puts.<a class="ref" href="#s1">[1]</a> At the money, both sit near half: 0.50 and −0.50.</p>
+</section><section class="pane" id="dl"><h2>Estimate a move</h2>
+ <div class="seg" id="dt"><button class="on" data-v="C">Call</button><button data-v="P">Put</button></div>
+ <div class="seg" id="ds"><button class="on" data-v="1">Bought</button><button data-v="-1">Sold</button></div>
+ <div class="seg" id="dk"><button data-v="24800">24800</button><button data-v="24900">24900</button><button data-v="25000" class="on">25000</button><button data-v="25100">25100</button><button data-v="25200">25200</button></div>
+ <label>Nifty moves: <span class="num" id="dmv">+100</span> points</label><input type="range" id="dm" min="-300" max="300" step="10" value="100">
+ <div class="out"><span id="dlab">Estimated change</span><span class="big" id="dout"></span></div>
+ <div class="msg" id="dmsg"></div>
+ <p class="sm">Delta × points × 65. A first-step estimate: it ignores gamma, time and volatility.</p>
+</section><section class="step"><div class="hd"><span class="n">03</span><h2>Delta as &#8220;how much Nifty you really hold&#8221;</h2></div>
+ <p>One lot of the 25,000 CE covers 65 units of Nifty, but with delta 0.50 it behaves, for now, like holding about <b>32.5 units</b>. At 25,000 that is roughly <b>₹8,12,500</b> of Nifty exposure, against a premium of ₹8,125 (our arithmetic).</p>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>So two ATM calls behave like one lot of Nifty?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>For small moves, roughly, yes. That&#8217;s how traders compare options with futures, and how they add up a multi-leg position: sum the deltas and you see which way the whole thing leans.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+</section><section class="step"><div class="hd"><span class="n">04</span><h2>Delta doesn&#8217;t stay put</h2></div>
+ <p>When Nifty moves, delta changes too: a rally pushes a call&#8217;s delta toward 1, and a fall pushes it toward 0.<a class="ref" href="#s1">[1]</a> So the delta-times-points estimate works for small moves and understates big ones.</p>
+ <div class="two">
+  <div><h3>Bought options</h3>Long call: positive delta. Long put: negative delta.</div>
+  <div><h3>Sold options</h3>Short call: negative delta. Short put: positive delta. Selling flips the sign.</div>
+ </div>
+ <p>How fast delta changes is <b>gamma</b>, the subject of #15.</p>
+</section><section class="risk"><h2>Delta traps</h2><ul><li><b>Cheap OTM calls with tiny delta</b> barely react to Nifty rising. A 100-point rally might add only 26 points to the 25,200 CE (our arithmetic).</li><li><b>Treating delta as fixed.</b> It shifts with every move, every day, and every change in volatility.</li><li><b>Forgetting the lot.</b> Delta 0.50 means about ₹33 a point on one lot of 65.</li></ul></section><a class="next" href="../theta/"><small>Up next · Foundations 13</small><span>Theta</span></a><section class="step gloss"><div class="hd"><span class="n">05</span><h2>Words to know</h2></div><dl><dt>Delta (Δ)</dt><dd>Premium change per 1-point move in the underlying.</dd><dt>Positive delta</dt><dd>Gains when Nifty rises.</dd><dt>Negative delta</dt><dd>Gains when Nifty falls.</dd><dt>Delta-equivalent</dt><dd>The amount of underlying an option behaves like.</dd><dt>Net delta</dt><dd>The sum of deltas across all legs of a position.</dd></dl></section>
+<p class="note">This article is for learning only. It is not investment advice or a recommendation to trade, and the author is not a SEBI-registered investment adviser. Every option price in this series is invented for teaching, with Nifty fixed at 25,000. Read the exchange&#8217;s risk disclosures before you trade.</p>
+<section class="src"><h3>Sources</h3><ol>
+<li id="s1">TradingView, help-centre article: <a href="https://www.tradingview.com/support/solutions/43000708851-delta-option-greek/">Delta (option Greek)</a> (delta definition; ITM, ATM and OTM delta values; delta changes as the underlying moves).</li>
+<li>Our arithmetic: the deltas are model estimates for the invented chain (about four days to expiry, volatility about 12%); rupee figures multiply them by points and a lot of 65.</li>
+</ol></section>
+<p class="foot">srini.presents · Options · for curious grown-ups</p>
+</div>
+<script>const DC={"24800": 0.74, "24900": 0.63, "25000": 0.5, "25100": 0.38, "25200": 0.26};(function(){const g=id=>document.getElementById(id);let t='C',sd=1,k=25000;
+function seg(id,cb){const b=document.querySelectorAll('#'+id+' button');b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.classList.toggle('on',y===x));cb(x.dataset.v);u();}));}
+seg('dt',v=>t=v);seg('ds',v=>sd=+v);seg('dk',v=>k=+v);
+function u(){const m=+g('dm').value;g('dmv').textContent=(m>0?'+':'')+m;const de=(t==='C'?DC[k]:DC[k]-1)*sd;const ch=de*m*65;
+g('dout').textContent=(ch>=0?'+':'−')+'₹'+Math.abs(Math.round(ch)).toLocaleString('en-IN');g('dout').style.color=ch>=0?'#3ccf94':'#ff7a70';
+g('dmsg').textContent=(sd>0?'Bought ':'Sold ')+k+(t==='C'?' CE':' PE')+': position delta '+de.toFixed(2)+'. Premium moves about '+Math.abs(de*m).toFixed(0)+' points '+((t==='C'?DC[k]:DC[k]-1)*m>=0?'up':'down')+'.';}
+g('dm').addEventListener('input',u);u();})();</script>
+</body></html>

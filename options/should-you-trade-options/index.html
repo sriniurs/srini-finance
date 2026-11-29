@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should You Trade Options at All? — Options with Zappy &amp; Bolt</title>
+<meta name="description" content="Before any strategy, the scoreboard. Zappy and Prof. Bolt go through SEBI's own data on who wins and who loses in options, with a simple Nifty-at-25,000 example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--paper:#f6f4ee;--card:#fff;--line:#d9d4c7;--grid:#e8e3d6;--mint:#0f8a5f;--mintbg:#e3f4ec;--coral:#d6453d;--coralbg:#fbe6e3;--amber:#e7a81c;--blue:#2453a6;--muted:#5d6675}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf3;--paper:#0d141f;--card:#151f2e;--line:#2a3646;--grid:#1a2533;--mint:#3ccf94;--mintbg:#123327;--coral:#ff7a70;--coralbg:#3a1c1b;--amber:#f2c14e;--blue:#7fa6ff;--muted:#9aa6b8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 Inter,system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
+.num{font-family:"IBM Plex Mono",monospace}
+/* masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.mast img{height:42px;width:auto}
+.mast .sec{font:700 13px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);padding:6px 9px;border-radius:6px}
+/* hero */
+.hero{background:#0f1b2d;color:#f6f4ee;border-radius:18px;padding:26px 22px 22px;position:relative;overflow:hidden}
+.hero .kick{font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#f2c14e;text-transform:uppercase}
+.hero h1{font-size:34px;margin:12px 0 10px}
+.hero p{margin:0 0 16px;color:#c9d2df}
+.hero svg.mini{width:100%;height:auto;display:block;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font:600 12px/1 "IBM Plex Mono",monospace;padding:7px 9px;border-radius:999px;background:#1d2c44;color:#e9edf3}
+.tags span.v{background:#f2c14e;color:#0f1b2d}
+/* tldr */
+.tldr{margin:18px 0;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
+.tldr h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.tldr ul{margin:0;padding-left:20px}
+/* steps */
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:18px 0}
+.step .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.step .n{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 16px "IBM Plex Mono",monospace}
+.step h2{font-size:24px}
+.step p{margin:10px 0}
+/* chat */
+.chat{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.chat .av{--skin:#e3a877;--hair:#1a1a1a;--blue:#1f7ad1;--grey:#b9bec4;--red:#e63946;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.chat p{margin:0;padding:10px 13px;border-radius:14px;font-size:16.5px;line-height:1.5}
+.chat p b{display:block;font:700 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.chat.z p{background:#e6eefc;color:#0f1b2d;border-top-left-radius:4px}
+.chat.b{justify-content:flex-end}
+.chat.b p{background:#fdf0d8;color:#0f1b2d;border-top-right-radius:4px}
+@media (prefers-color-scheme:dark){.chat.z p{background:#1c2b47;color:#e9edf3}.chat.b p{background:#3a2f17;color:#f6efe0}}
+/* legs */
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.leg{border-radius:12px;padding:12px;border:2px solid}
+.leg.sell{border-color:var(--coral);background:var(--coralbg)}
+.leg.buy{border-color:var(--mint);background:var(--mintbg)}
+.leg .t{font:700 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.leg .k{font:600 22px/1.3 "IBM Plex Mono",monospace;margin:6px 0 2px}
+.leg small{color:var(--muted);font-size:14px}
+.net{text-align:center;font:600 16px "IBM Plex Mono",monospace;padding:10px;border:2px dashed var(--line);border-radius:12px}
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line)}
+.tile .l{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:600 22px/1.3 "IBM Plex Mono",monospace;margin-top:4px}
+.tile .f{font-size:13px;color:var(--muted)}
+.tile.g .v{color:var(--mint)} .tile.r .v{color:var(--coral)} .tile.a .v{color:var(--amber)}
+/* scenarios */
+.scn{display:grid;gap:10px;margin:12px 0}
+.sc{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;border-radius:12px;padding:12px;border-left:6px solid}
+.sc .x{font:600 18px "IBM Plex Mono",monospace}
+.sc.g{border-color:var(--mint);background:var(--mintbg)} .sc.a{border-color:var(--amber);background:var(--paper)} .sc.r{border-color:var(--coral);background:var(--coralbg)}
+.sc p{margin:0;font-size:16px}
+/* calculator */
+.calc{background:#0f1b2d;color:#e9edf3;border-radius:16px;padding:18px;margin:18px 0}
+.calc h2{font-size:22px;color:#f2c14e}
+.calc .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.calc label{font:600 11px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
+.calc input[type=number]{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #2a3646;background:#151f2e;color:#e9edf3;font:600 15px "IBM Plex Mono",monospace}
+.calc input[type=range]{width:100%;accent-color:#f2c14e}
+.calc .out{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;margin-top:6px}
+.calc .pl{font-size:26px;font-weight:600}
+.calc svg{width:100%;height:auto;display:block;margin-top:10px}
+@media (max-width:420px){.calc .row{grid-template-columns:1fr 1fr}}
+/* risk */
+.risk{border:2px solid var(--coral);border-radius:16px;padding:18px;margin:18px 0;background:var(--card)}
+.risk h2{font-size:22px;color:var(--coral)}
+.risk ul{padding-left:20px;margin:8px 0}
+.risk li{margin:6px 0}
+.gloss dl{margin:0} .gloss dt{font:600 15px "IBM Plex Mono",monospace;margin-top:10px} .gloss dd{margin:2px 0 0;color:var(--muted);font-size:16px}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+.src ol{padding-left:20px;font-size:15px} .src li{margin:6px 0;word-break:break-word}
+.src a,.ref{color:var(--blue)} .ref{font-size:13px;text-decoration:none;vertical-align:super}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+
+@media (prefers-color-scheme:dark){.mast img{background:#f6f4ee;border-radius:12px;padding:5px 10px;height:46px}}
+
+.dots{display:flex;gap:16px;align-items:center;margin-top:8px}
+.dots svg{width:150px;flex:0 0 150px;height:auto}
+.dots p{margin:0;font-size:15px;color:#c9d2df}
+.dots b{font:600 30px/1.1 "IBM Plex Mono",monospace;color:#ff7a70;display:block}
+.bars{margin:12px 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:88px 1fr 48px;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;border-radius:7px;background:var(--grid);overflow:hidden}
+.bar .fl{height:100%;background:var(--coral);border-radius:7px}
+.bar .pc{font:600 14px "IBM Plex Mono",monospace;text-align:right}
+.next{display:block;text-decoration:none;color:var(--paper);background:var(--ink);border-radius:14px;padding:16px 18px;margin:20px 0}
+.next small{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.next span{display:block;font:700 22px/1.25 "Space Grotesk",sans-serif;margin-top:4px}
+.nw{white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.two div{border-radius:12px;padding:12px;background:var(--paper);border:1px solid var(--line);font-size:15.5px}
+.two h3{font-size:15px;margin-bottom:6px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 26 L20 14 L25 21 L29 11 L33 20 L38 11 L41 21 L46 15 L47 27 Q32 19 17 26Z" fill="var(--hair)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26.5" cy="31" r="2" fill="#151515"/><circle cx="37.5" cy="31" r="2" fill="#151515"/>
+    <path d="M26 37 Q32 42 38 37" stroke="#151515" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol><symbol id="guru" viewBox="0 0 64 64">
+    <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--red)" stroke="#151515" stroke-width="2"/>
+    <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
+    <path d="M17 30 Q16 16 32 15 Q48 16 47 30 Q44 21 32 21 Q20 21 17 30Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <circle cx="26" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/><circle cx="38" cy="30" r="4.5" fill="#fff" stroke="#151515" stroke-width="2"/>
+    <line x1="30.5" y1="30" x2="33.5" y2="30" stroke="#151515" stroke-width="2"/>
+    <circle cx="26" cy="30" r="1.5" fill="#151515"/><circle cx="38" cy="30" r="1.5" fill="#151515"/>
+    <path d="M25 37 Q32 34 39 37 Q32 40 25 37Z" fill="var(--grey)" stroke="#151515" stroke-width="1.5"/>
+    <path d="M28 41 Q32 43 36 41" stroke="#151515" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </symbol></svg>
+<div class="wrap">
+<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span></header>
+
+<section class="hero">
+ <div class="kick">Foundations · 01</div>
+ <h1>Should You Trade Options at All?</h1>
+ <p>Before any strategy, look at the scoreboard. It comes from the market regulator itself.</p>
+ <div class="dots"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="14" cy="12" r="7" fill="#ff7a70"/><circle cx="34" cy="12" r="7" fill="#ff7a70"/><circle cx="54" cy="12" r="7" fill="#ff7a70"/><circle cx="74" cy="12" r="7" fill="#ff7a70"/><circle cx="94" cy="12" r="7" fill="#ff7a70"/><circle cx="114" cy="12" r="7" fill="#ff7a70"/><circle cx="134" cy="12" r="7" fill="#ff7a70"/><circle cx="154" cy="12" r="7" fill="#ff7a70"/><circle cx="174" cy="12" r="7" fill="#ff7a70"/><circle cx="194" cy="12" r="7" fill="#ff7a70"/><circle cx="14" cy="32" r="7" fill="#ff7a70"/><circle cx="34" cy="32" r="7" fill="#ff7a70"/><circle cx="54" cy="32" r="7" fill="#ff7a70"/><circle cx="74" cy="32" r="7" fill="#ff7a70"/><circle cx="94" cy="32" r="7" fill="#ff7a70"/><circle cx="114" cy="32" r="7" fill="#ff7a70"/><circle cx="134" cy="32" r="7" fill="#ff7a70"/><circle cx="154" cy="32" r="7" fill="#ff7a70"/><circle cx="174" cy="32" r="7" fill="#ff7a70"/><circle cx="194" cy="32" r="7" fill="#ff7a70"/><circle cx="14" cy="52" r="7" fill="#ff7a70"/><circle cx="34" cy="52" r="7" fill="#ff7a70"/><circle cx="54" cy="52" r="7" fill="#ff7a70"/><circle cx="74" cy="52" r="7" fill="#ff7a70"/><circle cx="94" cy="52" r="7" fill="#ff7a70"/><circle cx="114" cy="52" r="7" fill="#ff7a70"/><circle cx="134" cy="52" r="7" fill="#ff7a70"/><circle cx="154" cy="52" r="7" fill="#ff7a70"/><circle cx="174" cy="52" r="7" fill="#ff7a70"/><circle cx="194" cy="52" r="7" fill="#ff7a70"/><circle cx="14" cy="72" r="7" fill="#ff7a70"/><circle cx="34" cy="72" r="7" fill="#ff7a70"/><circle cx="54" cy="72" r="7" fill="#ff7a70"/><circle cx="74" cy="72" r="7" fill="#ff7a70"/><circle cx="94" cy="72" r="7" fill="#ff7a70"/><circle cx="114" cy="72" r="7" fill="#ff7a70"/><circle cx="134" cy="72" r="7" fill="#ff7a70"/><circle cx="154" cy="72" r="7" fill="#ff7a70"/><circle cx="174" cy="72" r="7" fill="#ff7a70"/><circle cx="194" cy="72" r="7" fill="#ff7a70"/><circle cx="14" cy="92" r="7" fill="#ff7a70"/><circle cx="34" cy="92" r="7" fill="#ff7a70"/><circle cx="54" cy="92" r="7" fill="#ff7a70"/><circle cx="74" cy="92" r="7" fill="#ff7a70"/><circle cx="94" cy="92" r="7" fill="#ff7a70"/><circle cx="114" cy="92" r="7" fill="#ff7a70"/><circle cx="134" cy="92" r="7" fill="#ff7a70"/><circle cx="154" cy="92" r="7" fill="#ff7a70"/><circle cx="174" cy="92" r="7" fill="#ff7a70"/><circle cx="194" cy="92" r="7" fill="#ff7a70"/><circle cx="14" cy="112" r="7" fill="#ff7a70"/><circle cx="34" cy="112" r="7" fill="#ff7a70"/><circle cx="54" cy="112" r="7" fill="#ff7a70"/><circle cx="74" cy="112" r="7" fill="#ff7a70"/><circle cx="94" cy="112" r="7" fill="#ff7a70"/><circle cx="114" cy="112" r="7" fill="#ff7a70"/><circle cx="134" cy="112" r="7" fill="#ff7a70"/><circle cx="154" cy="112" r="7" fill="#ff7a70"/><circle cx="174" cy="112" r="7" fill="#ff7a70"/><circle cx="194" cy="112" r="7" fill="#ff7a70"/><circle cx="14" cy="132" r="7" fill="#ff7a70"/><circle cx="34" cy="132" r="7" fill="#ff7a70"/><circle cx="54" cy="132" r="7" fill="#ff7a70"/><circle cx="74" cy="132" r="7" fill="#ff7a70"/><circle cx="94" cy="132" r="7" fill="#ff7a70"/><circle cx="114" cy="132" r="7" fill="#ff7a70"/><circle cx="134" cy="132" r="7" fill="#ff7a70"/><circle cx="154" cy="132" r="7" fill="#ff7a70"/><circle cx="174" cy="132" r="7" fill="#ff7a70"/><circle cx="194" cy="132" r="7" fill="#ff7a70"/><circle cx="14" cy="152" r="7" fill="#ff7a70"/><circle cx="34" cy="152" r="7" fill="#ff7a70"/><circle cx="54" cy="152" r="7" fill="#ff7a70"/><circle cx="74" cy="152" r="7" fill="#ff7a70"/><circle cx="94" cy="152" r="7" fill="#ff7a70"/><circle cx="114" cy="152" r="7" fill="#ff7a70"/><circle cx="134" cy="152" r="7" fill="#ff7a70"/><circle cx="154" cy="152" r="7" fill="#ff7a70"/><circle cx="174" cy="152" r="7" fill="#ff7a70"/><circle cx="194" cy="152" r="7" fill="#ff7a70"/><circle cx="14" cy="172" r="7" fill="#ff7a70"/><circle cx="34" cy="172" r="7" fill="#ff7a70"/><circle cx="54" cy="172" r="7" fill="#ff7a70"/><circle cx="74" cy="172" r="7" fill="#ff7a70"/><circle cx="94" cy="172" r="7" fill="#ff7a70"/><circle cx="114" cy="172" r="7" fill="#ff7a70"/><circle cx="134" cy="172" r="7" fill="#ff7a70"/><circle cx="154" cy="172" r="7" fill="#ff7a70"/><circle cx="174" cy="172" r="7" fill="#3ccf94"/><circle cx="194" cy="172" r="7" fill="#3ccf94"/><circle cx="14" cy="192" r="7" fill="#3ccf94"/><circle cx="34" cy="192" r="7" fill="#3ccf94"/><circle cx="54" cy="192" r="7" fill="#3ccf94"/><circle cx="74" cy="192" r="7" fill="#3ccf94"/><circle cx="94" cy="192" r="7" fill="#3ccf94"/><circle cx="114" cy="192" r="7" fill="#3ccf94"/><circle cx="134" cy="192" r="7" fill="#3ccf94"/><circle cx="154" cy="192" r="7" fill="#3ccf94"/><circle cx="174" cy="192" r="7" fill="#3ccf94"/><circle cx="194" cy="192" r="7" fill="#3ccf94"/></svg>
+  <p><b>88 of 100</b>individual equity-derivative traders lost money in FY 2025–26 (87.7%, rounded).</p></div>
+ <div class="tags"><span class="v">Start here</span><span>SEBI data</span><span>No jargon needed</span></div>
+</section>
+
+<div class="tldr"><h3>In 20 seconds</h3><ul>
+ <li>SEBI found <b>87.7%</b> of individual traders in equity derivatives lost money in FY26, about <b>₹91,685 crore</b> in total.<a class="ref" href="#s1">[1]</a></li>
+ <li>Options caused about <b>92%</b> of those losses.<a class="ref" href="#s1">[1]</a></li>
+ <li>Experience didn&#8217;t help: loss rates were <b>higher</b> among traders who had been at it four years or more.<a class="ref" href="#s4">[4]</a></li>
+ <li>Options aren&#8217;t a scam. They are a tool built for hedging and pricing risk. Most people use them as lottery tickets instead.</li>
+</ul></div>
+
+<section class="step"><div class="hd"><span class="n">01</span><h2>The scoreboard</h2></div>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>Everyone on my feed is posting option profits. Is it really that bad?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>Your feed shows the winners. SEBI looks at everyone. It studied client-level data from the top 15 brokers, covering about 90% of individual derivative traders.<a class="ref" href="#s3">[3]</a></p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <div class="tiles">
+  <div class="tile r"><div class="l">Traders who lost</div><div class="v">87.7%</div><div class="f">FY26, individuals<a class="ref" href="#s1">[1]</a></div></div>
+  <div class="tile r"><div class="l">Total net loss</div><div class="v">₹91,685 cr</div><div class="f">FY26; ₹1,11,788 cr in FY25<a class="ref" href="#s1">[1]</a></div></div>
+  <div class="tile r"><div class="l">Avg loss (losers)</div><div class="v">₹1.47 lakh</div><div class="f">per loss-making trader<a class="ref" href="#s1">[1]</a></div></div>
+  <div class="tile g"><div class="l">Avg profit (winners)</div><div class="v">₹1.22 lakh</div><div class="f">per profit-making trader<a class="ref" href="#s1">[1]</a></div></div>
+ </div>
+ <p>So most people lose, and the typical loss is bigger than the typical win. Over the five years from FY22 to FY26, individuals lost about <b>₹3.85 lakh crore</b> in total.<a class="ref" href="#s1">[1]</a></p>
+ <p>The number of active traders did fall in FY26. SEBI&#8217;s profitability study counted 78.6 lakh, down from 98.1 lakh.<a class="ref" href="#s3">[3]</a> Some reports give 87.5 lakh unique traders, which is a different count.<a class="ref" href="#s1">[1]</a><a class="ref" href="#s6">[6]</a> Either way, the share losing money barely moved: about 91% in FY25, 87.7% in FY26.<a class="ref" href="#s3">[3]</a></p>
+</section>
+
+<section class="step"><div class="hd"><span class="n">02</span><h2>Where does the money go?</h2></div>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>If we lost ₹91,685 crore, someone must have made it.</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>Partly the other side of the trade, and partly the toll booth. Every trade pays charges whether it wins or loses.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <div class="two">
+  <div><h3>The other side</h3>Proprietary trading desks made gross trading profits of about ₹44,000 crore and foreign portfolio investors about ₹14,000 crore. Algorithmic traders produced 99% of those profits.<a class="ref" href="#s3">[3]</a></div>
+  <div><h3>The toll booth</h3>Individuals paid about ₹24,800 crore in transaction costs in FY26. The average cost per trader rose from ₹26,027 to ₹31,628.<a class="ref" href="#s1">[1]</a></div>
+ </div>
+ <p>Here is how that cost bill split:<a class="ref" href="#s1">[1]</a></p>
+ <div class="bars">
+  <div class="bar"><span>Brokerage</span><span class="tr"><span class="fl" style="display:block;width:44%"></span></span><span class="pc">44%</span></div>
+  <div class="bar"><span>STT</span><span class="tr"><span class="fl" style="display:block;width:27%"></span></span><span class="pc">27%</span></div>
+  <div class="bar"><span>Exchange</span><span class="tr"><span class="fl" style="display:block;width:16%"></span></span><span class="pc">16%</span></div>
+  <div class="bar"><span>GST</span><span class="tr"><span class="fl" style="display:block;width:11%"></span></span><span class="pc">11%</span></div>
+ </div>
+ <p>For traders who lost money, costs made up <b>35%</b> of their gross losses.<a class="ref" href="#s1">[1]</a> Costs alone over FY22–FY26 came to about ₹1 lakh crore.<a class="ref" href="#s1">[1]</a></p>
+</section>
+
+<section class="step"><div class="hd"><span class="n">03</span><h2>&#8220;I&#8217;ll get better with practice&#8221;</h2></div>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>Beginners lose. Once I learn, I&#8217;ll be in the 12%.</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>SEBI checked that too. About 91% of first-year traders lost money. Among traders with four or more straight years, it was over 95%.<a class="ref" href="#s4">[4]</a></p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <div class="tiles">
+  <div class="tile g"><div class="l">Profitable all 5 years</div><div class="v">0.5%</div><div class="f">traders active FY22–FY26<a class="ref" href="#s2">[2]</a></div></div>
+  <div class="tile r"><div class="l">Lost every year</div><div class="v">65.6%</div><div class="f">same group<a class="ref" href="#s2">[2]</a></div></div>
+  <div class="tile r"><div class="l">Lost again</div><div class="v">90–92%</div><div class="f">after two losing years<a class="ref" href="#s2">[2]</a></div></div>
+  <div class="tile r"><div class="l">Losing quarters</div><div class="v">85%</div><div class="f">of all client-quarters<a class="ref" href="#s2">[2]</a></div></div>
+ </div>
+ <p>In SEBI&#8217;s words, longer trading experience was <b>not associated with improved outcomes</b>.<a class="ref" href="#s4">[4]</a> Out of 200 traders who stayed five years, about one made money every single year (our arithmetic from the 0.5%).</p>
+</section>
+
+<section class="step"><div class="hd"><span class="n">04</span><h2>Why it&#8217;s hard: one example</h2></div>
+ <p>We&#8217;ll keep every example in this series simple: <b>Nifty is at exactly 25,000</b>. Prices are <b>made up</b> for teaching.</p>
+ <p>One Nifty lot is 65 units.<a class="ref" href="#s7">[7]</a> So one lot controls 25,000 × 65 = <b>₹16,25,000</b> of the index (our arithmetic). That is deliberate. SEBI requires index contracts to be worth ₹15–20 lakh when lot sizes are reviewed.<a class="ref" href="#s5">[5]</a></p>
+ <p>Say you buy a call option, a bet that Nifty goes up, at the 25,100 strike for ₹80 a unit. You pay 80 × 65 = <b>₹5,200</b>. What a call is gets its own article (#3). For now, look only at the outcomes at expiry:</p>
+ <div class="scn">
+  <div class="sc r"><span class="x">24,800</span><p><b>Nifty falls.</b> The option expires worthless: <b class="nw">−₹5,200</b>.</p></div>
+  <div class="sc r"><span class="x">25,000</span><p><b>Nifty does nothing.</b> Still worthless: <b class="nw">−₹5,200</b>.</p></div>
+  <div class="sc a"><span class="x">25,180</span><p><b>Up 180 points.</b> You only get your ₹80 back: <b class="nw">₹0</b>.</p></div>
+  <div class="sc g"><span class="x">25,300</span><p><b>Up 300 points.</b> Worth 200, minus your 80: <b class="nw">+₹7,800</b>.</p></div>
+ </div>
+ <p>All before charges (our arithmetic). Being right about the direction isn&#8217;t enough. You need the move to be <b>big enough</b> and to happen <b>before expiry</b>. Two of the four outcomes lose everything, and a third breaks even.</p>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>And charges come on top?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>Yes. Brokerage, STT, exchange fees, GST and stamp duty. Article #20 adds them up properly.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+</section>
+
+<section class="step"><div class="hd"><span class="n">05</span><h2>Who loses the most?</h2></div>
+ <p>SEBI broke the losses down by type of trader:<a class="ref" href="#s1">[1]</a></p>
+ <div class="bars">
+  <div class="bar"><span>Under 30</span><span class="tr"><span class="fl" style="display:block;width:89%"></span></span><span class="pc">89%</span></div>
+  <div class="bar"><span>Over 60</span><span class="tr"><span class="fl" style="display:block;width:81%"></span></span><span class="pc">81%</span></div>
+  <div class="bar"><span>Earn &lt;₹5L</span><span class="tr"><span class="fl" style="display:block;width:88%"></span></span><span class="pc">88%</span></div>
+  <div class="bar"><span>Earn &gt;₹1cr</span><span class="tr"><span class="fl" style="display:block;width:81%"></span></span><span class="pc">81%</span></div>
+ </div>
+ <p style="font-size:15px;color:var(--muted)">Share of each group that lost money, FY26.</p>
+ <p>Under-30s were 43% of all individual traders.<a class="ref" href="#s1">[1]</a> About three-fourths of traders earn less than ₹5 lakh a year.<a class="ref" href="#s1">[1]</a> Traders whose equity portfolios were under ₹1 lakh caused <b>70%</b> of all losses, and about 35% held no shares at all.<a class="ref" href="#s1">[1]</a></p>
+ <p>The trading style matters too. About 97% of individuals were mainly option <b>buyers</b>.<a class="ref" href="#s2">[2]</a> In index options, 59% of turnover happened on expiry day itself, and 97% within a week of expiry.<a class="ref" href="#s1">[1]</a></p>
+ <div class="chat b"><p><b>Prof. Bolt</b>Young, small account, no investments, buying cheap options on expiry day. That is the profile of the 88%. If it describes you, this series should slow you down before it speeds you up.</p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+</section>
+
+<section class="step"><div class="hd"><span class="n">06</span><h2>So why do options exist?</h2></div>
+ <div class="chat z"><svg class="av" viewBox="0 0 64 64"><use href="#kiran"/></svg><p><b>Zappy</b>Then shouldn&#8217;t SEBI just ban them?</p></div>
+ <div class="chat b"><p><b>Prof. Bolt</b>Even critics of retail trading don&#8217;t say that. A Business Standard editorial called a blanket ban a blunt instrument. It argued for education and possibly linking exposure to a trader&#8217;s actual holdings.<a class="ref" href="#s6">[6]</a></p><svg class="av" viewBox="0 0 64 64"><use href="#guru"/></svg></div>
+ <div class="two">
+  <div><h3>The case for</h3>Derivatives let investors hedge a portfolio they already own, and trading adds volume and better price discovery.<a class="ref" href="#s6">[6]</a> Loss rates also fall as capital rises: 90% of traders with under ₹1 lakh lost, against 67.6% of those using ₹10 lakh–₹1 crore.<a class="ref" href="#s2">[2]</a></div>
+  <div><h3>The case against</h3>Even the best groups mostly lose. Option sellers had the lowest loss share at 44%, but when they lost, it averaged about ₹51.7 lakh each.<a class="ref" href="#s2">[2]</a> SEBI notes the seller figures rest on a small sample.<a class="ref" href="#s2">[2]</a></div>
+ </div>
+ <p>SEBI has already tightened the rules: bigger contracts, option premium collected upfront from buyers, and only one weekly-expiry index per exchange.<a class="ref" href="#s5">[5]</a> Article #75 covers those rules in detail.</p>
+</section>
+
+
+
+<section class="risk"><h2>What this series will and won&#8217;t do</h2><ul>
+ <li><b>It will</b> explain every idea once, in plain language, with Nifty at 25,000 and made-up prices.</li>
+ <li><b>It will</b> show the worst case of every strategy before the best case.</li>
+ <li><b>It won&#8217;t</b> give tips, targets or &#8220;sure-shot&#8221; setups. Nobody honest can.</li>
+ <li><b>It won&#8217;t</b> make you part of the 12%. The data says most people who learn still lose.</li>
+</ul></section>
+
+<a class="next" href="../what-is-an-option/"><small>Up next · Foundations 02</small><span>What Is an Option?</span></a>
+
+<section class="step gloss"><div class="hd"><span class="n">07</span><h2>Words to know</h2></div><dl>
+ <dt>F&amp;O / equity derivatives</dt><dd>Futures and options on shares and indices like Nifty.</dd>
+ <dt>Lot</dt><dd>The fixed number of units in one contract. One Nifty lot is 65.</dd>
+ <dt>Expiry</dt><dd>The day the contract ends and is settled.</dd>
+ <dt>Premium</dt><dd>The price of an option, quoted per unit.</dd>
+ <dt>STT</dt><dd>Securities Transaction Tax, charged by the government on trades.</dd>
+ <dt>FY26</dt><dd>India&#8217;s financial year from April 2025 to March 2026.</dd>
+</dl></section>
+
+<p class="note">This article is for learning only. It is not investment advice or a recommendation to trade, and the author is not a SEBI-registered investment adviser. The option prices in the example are invented for teaching. Read the exchange&#8217;s risk disclosures before you trade.</p>
+
+<section class="src"><h3>Sources</h3><ol>
+ <li id="s1">Business Today, magazine, 21 Aug 2026: <a href="https://www.businesstoday.in/markets/story/rs91685-cr-lost-88-of-individual-traders-lost-money-in-fy26-options-drove-92-of-losses-550474-2026-08-21">₹91,685 cr lost: 88% of individual traders lost money in FY26; options drove 92% of losses</a>, reporting SEBI&#8217;s profitability study.</li>
+ <li id="s2">SEBI, regulator study, Aug 2026: <a href="https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf">Trading Behaviour of Individual Traders in the Equity Derivatives Segment (FY25–FY26)</a>, executive summary.</li>
+ <li id="s3">Open, magazine: <a href="https://openthemagazine.com/business/sebi-fo-loss-study-explained-why-9-in-10-retail-traders-lost-91685-crore-in-fy26">SEBI F&amp;O loss study explained</a> (trader counts, data coverage, proprietary and FPI profits, citing Reuters).</li>
+ <li id="s4">Business Today, magazine, 14 Nov 2026: <a href="https://www.businesstoday.in/personal-finance/story/87-7-of-fo-traders-lost-money-in-fy26-despite-sebi-curbs-why-retail-investors-keep-losing-567419-2026-11-14">87.7% of F&amp;O traders lost money in FY26</a> (loss rates by experience).</li>
+ <li id="s5">Business Standard, newspaper, 1 Oct 2024: <a href="https://www.business-standard.com/amp/markets/news/sebi-announces-six-key-changes-to-curb-speculation-in-derivatives-trading-124100101316_1.html">Sebi rolls out 6 measures to rein in F&amp;O speculation</a>.</li>
+ <li id="s6">Business Standard, editorial, 23 Aug 2026: <a href="https://www.business-standard.com/opinion/editorial/a-losing-proposition-126082300774_1.html">A losing proposition</a>.</li>
+ <li id="s7">Zerodha Marketintel, broker bulletin quoting NSE circular: <a href="https://zerodha.com/marketintel/bulletin/429705/revision-in-lot-size-of-index-derivative-contracts-from-december-30-2025">Revision in lot size of index derivative contracts</a> (Nifty lot 75 → 65 from January 2026 contracts). Lot sizes are reviewed periodically; check the current one.</li>
+ <li>Our arithmetic: contract value, example payoffs and the 1-in-200 figure are calculated from the numbers above and the invented prices.</li>
+</ol></section>
+<p class="foot">srini.presents · Options · for curious grown-ups</p>
+</div>
+
+</body></html>
