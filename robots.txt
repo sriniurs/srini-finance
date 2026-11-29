@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://finance.srinipresents.com/sitemap.xml
