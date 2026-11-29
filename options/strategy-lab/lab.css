@@ -51,3 +51,7 @@ body>.wrap{width:min(1320px,calc(100% - 32px))}
  .graph-panel #payoff{min-height:160px}
  .quote-box input{max-width:100%}
 }
+/* Compact banner so the controls start higher on the page. */
+.hero .hero-copy{display:flex;align-items:baseline;gap:.15rem 1.25rem;flex-wrap:wrap;padding:.66rem clamp(13px,2.4vw,27px)}
+.hero h1{font-size:clamp(1.35rem,2.8vw,2.05rem)}
+.hero-copy>p:not(.eyebrow){margin:0;font-size:.9rem}
