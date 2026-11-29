@@ -4,7 +4,7 @@
 <title>Short Call (Naked) — Options with Zappy &amp; Bolt</title>
 <meta name="description" content="Sell a call naked: collect premium, carry unlimited risk. Zappy and Prof. Bolt cover payoff, margin, Greeks and risks, with Nifty at 25,000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0f1b2d;--paper:#f6f4ee;--card:#fff;--line:#d9d4c7;--grid:#e8e3d6;--mint:#0f8a5f;--mintbg:#e3f4ec;--coral:#d6453d;--coralbg:#fbe6e3;--amber:#e7a81c;--blue:#2453a6;--muted:#5d6675}
 @media (prefers-color-scheme:dark){:root{--ink:#e9edf3;--paper:#0d141f;--card:#151f2e;--line:#2a3646;--grid:#1a2533;--mint:#3ccf94;--mintbg:#123327;--coral:#ff7a70;--coralbg:#3a1c1b;--amber:#f2c14e;--blue:#7fa6ff;--muted:#9aa6b8}}
@@ -136,8 +136,8 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 .mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
 .formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
-</style></head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
+</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=1"></head>
+<body class="opening-article"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
     <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
     <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
     <path d="M17 26 L20 14 L25 21 L29 11 L33 20 L38 11 L41 21 L46 15 L47 27 Q32 19 17 26Z" fill="var(--hair)" stroke="#151515" stroke-width="1.5"/>
@@ -154,7 +154,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
     <path d="M28 41 Q32 43 36 41" stroke="#151515" stroke-width="1.8" fill="none" stroke-linecap="round"/>
   </symbol></svg>
 <div class="wrap">
-<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span></header>
+<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span><nav class="lesson-nav" aria-label="Finance navigation"><a href="../../">Finance home</a><a href="../">Options library</a><a href="../strategy-lab/">Strategy Lab</a></nav></header>
 <section class="hero">
  <div class="kick">Single-leg · 25</div>
  <h1>Short Call (Naked)</h1>
@@ -206,9 +206,9 @@ function optLegs(o){
   if(mode!=='exp'){$('dv').textContent=dl===0?'0 (expiry)':dl;}
   const st=o.step||5;const xs=[];for(let t=lo;t<=hi;t+=st)xs.push(t);
   const yE=xs.map(t=>val(L,t,0,iv));
-  const curves=[{y:yE,c:'#f2c14e',w:3,lab:'At expiry',day:0}];
-  if(mode!=='exp')curves.push({y:dl===0?yE:xs.map(t=>val(L,t,dl,iv)),c:'#3ccf94',w:2.5,lab:dl===0?'0 days left (expiry)':dl+' days left',day:dl,dash:dl===0});
-  const v=val(L,x,dl,iv),el=$('pl');el.textContent=f(v);el.style.color=v>=0?'#3ccf94':'#ff7a70';
+  const curves=[{y:yE,c:'#9b6100',w:3,lab:'At expiry',day:0}];
+  if(mode!=='exp')curves.push({y:dl===0?yE:xs.map(t=>val(L,t,dl,iv)),c:'#087b54',w:2.5,lab:dl===0?'0 days left (expiry)':dl+' days left',day:dl,dash:dl===0});
+  const v=val(L,x,dl,iv),el=$('pl');el.textContent=f(v);el.style.color=v>=0?'#087b54':'#b42835';
   const net=L.reduce((a,l)=>a-l.s*l.q*l.pr,0)*LOT;
   const mx=Math.max(...yE),mn=Math.min(...yE),span=hi-lo;
   const farHi=val(L,hi+span*20,0,iv),farLo=val(L,Math.max(1,lo-span*20),0,iv);
@@ -218,14 +218,14 @@ function optLegs(o){
   else{$('msg').innerHTML='Model entry cost (assumes '+DAYS+' days to expiry): '+(net>=0?'net credit ':'net debit ')+'₹'+Math.abs(Math.round(net)).toLocaleString('en-IN')+'. With '+(dl===0?'no':dl)+' days left at '+x.toLocaleString('en-IN')+': <b>'+f(v)+'</b>. Before expiry the curve is smooth because time value is still in the price.';}
   let all=[];curves.forEach(c=>all=all.concat(c.y));const top=Math.max(...all,1),bot=Math.min(...all,-1);
   const W=340,H=170,P=20,sx=t=>P+(t-lo)/(hi-lo)*(W-2*P),sy=y=>P+(top-y)/(top-bot)*(H-2*P);
-  let h='<line x1="'+P+'" y1="'+sy(0)+'" x2="'+(W-P)+'" y2="'+sy(0)+'" stroke="#3a4a62" stroke-dasharray="4 4"/>';
+  let h='<line x1="'+P+'" y1="'+sy(0)+'" x2="'+(W-P)+'" y2="'+sy(0)+'" stroke="#a0b7d2" stroke-dasharray="4 4"/>';
   curves.forEach(c=>{h+='<polyline points="'+xs.map((t,i)=>sx(t).toFixed(1)+','+sy(c.y[i]).toFixed(1)).join(' ')+'" fill="none" stroke="'+c.c+'" stroke-width="'+c.w+'" stroke-linejoin="round"'+(c.dash?' stroke-dasharray="5 4"':'')+'/>';});
-  let lastX=-99;[...new Set(ks)].sort((a,b)=>a-b).forEach(k=>{const X=sx(k);if(X-lastX>=38){h+='<text x="'+X+'" y="'+(H-5)+'" fill="#9aa6b8" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">'+k+'</text>';lastX=X;}});
-  h+='<line x1="'+sx(x)+'" y1="'+P+'" x2="'+sx(x)+'" y2="'+(H-P)+'" stroke="#e9edf3" stroke-width="1"/>';
+  let lastX=-99;[...new Set(ks)].sort((a,b)=>a-b).forEach(k=>{const X=sx(k);if(X-lastX>=38){h+='<text x="'+X+'" y="'+(H-5)+'" fill="#4a6079" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">'+k+'</text>';lastX=X;}});
+  h+='<line x1="'+sx(x)+'" y1="'+P+'" x2="'+sx(x)+'" y2="'+(H-P)+'" stroke="#244361" stroke-width="1"/>';
   const tips=curves.map(c=>{const vv=val(L,x,c.day,iv);h+='<circle cx="'+sx(x)+'" cy="'+sy(vv)+'" r="4" fill="'+c.c+'"/>';return {c:c.c,t:f(vv)};});
   const bw=118,bh=16+tips.length*14,bx=sx(x)>W/2?sx(x)-bw-8:sx(x)+8,by=P;
-  h+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="6" fill="#0b1320" stroke="#3a4a62" opacity="0.94"/>'+
-   '<text x="'+(bx+8)+'" y="'+(by+13)+'" fill="#e9edf3" font-size="10.5" font-family="IBM Plex Mono">Nifty '+x.toLocaleString('en-IN')+'</text>'+
+  h+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="6" fill="#ffffff" stroke="#a0b7d2" opacity="0.94"/>'+
+   '<text x="'+(bx+8)+'" y="'+(by+13)+'" fill="#244361" font-size="10.5" font-family="IBM Plex Mono">Nifty '+x.toLocaleString('en-IN')+'</text>'+
    tips.map((tp,i)=>'<text x="'+(bx+8)+'" y="'+(by+27+i*14)+'" fill="'+tp.c+'" font-size="10.5" font-family="IBM Plex Mono">'+tp.t+'</text>').join('');
   $('ch').innerHTML=h;LO=lo;HI=hi;
   $('leg').innerHTML=curves.map(c=>'<span style="color:'+c.c+'">━ '+c.lab+'</span>').join(' &nbsp; ');

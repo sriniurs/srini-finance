@@ -4,7 +4,7 @@
 <title>ITM, ATM, OTM — Options with Zappy &amp; Bolt</title>
 <meta name="description" content="In the money, at the money, out of the money. Zappy and Prof. Bolt explain moneyness for calls and puts with Nifty at 25,000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0f1b2d;--paper:#f6f4ee;--card:#fff;--line:#d9d4c7;--grid:#e8e3d6;--mint:#0f8a5f;--mintbg:#e3f4ec;--coral:#d6453d;--coralbg:#fbe6e3;--amber:#e7a81c;--blue:#2453a6;--muted:#5d6675}
 @media (prefers-color-scheme:dark){:root{--ink:#e9edf3;--paper:#0d141f;--card:#151f2e;--line:#2a3646;--grid:#1a2533;--mint:#3ccf94;--mintbg:#123327;--coral:#ff7a70;--coralbg:#3a1c1b;--amber:#f2c14e;--blue:#7fa6ff;--muted:#9aa6b8}}
@@ -136,8 +136,8 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 .mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
 .formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
-</style></head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
+</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=1"></head>
+<body class="opening-article"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
     <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
     <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
     <path d="M17 26 L20 14 L25 21 L29 11 L33 20 L38 11 L41 21 L46 15 L47 27 Q32 19 17 26Z" fill="var(--hair)" stroke="#151515" stroke-width="1.5"/>
@@ -154,7 +154,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
     <path d="M28 41 Q32 43 36 41" stroke="#151515" stroke-width="1.8" fill="none" stroke-linecap="round"/>
   </symbol></svg>
 <div class="wrap">
-<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span></header>
+<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span><nav class="lesson-nav" aria-label="Finance navigation"><a href="../../">Finance home</a><a href="../">Options library</a><a href="../strategy-lab/">Strategy Lab</a></nav></header>
 <section class="hero">
  <div class="kick">Foundations · 07</div>
  <h1>ITM, ATM, OTM</h1>
@@ -202,11 +202,11 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 <p class="foot">srini.presents · Options · for curious grown-ups</p>
 </div>
 <script>(function(){const K=[24800,24900,25000,25100,25200],s=document.getElementById('ms');
-const c={ITM:'#3ccf94',ATM:'#f2c14e',OTM:'#ff7a70'};
+const c={ITM:'#087b54',ATM:'#9b6100',OTM:'#b42835'};
 function u(){const x=+s.value;document.getElementById('mv').textContent=x.toLocaleString('en-IN');
 let atm=K.reduce((a,k)=>Math.abs(k-x)<Math.abs(a-x)?k:a,K[0]);
-let h='<tr><th style="background:#0f1b2d;color:#9aa6b8">Strike</th><th style="background:#0f1b2d;color:#9aa6b8">Call</th><th style="background:#0f1b2d;color:#9aa6b8">Put</th></tr>';
+let h='<tr><th style="background:#0f1b2d;color:#4a6079">Strike</th><th style="background:#0f1b2d;color:#4a6079">Call</th><th style="background:#0f1b2d;color:#4a6079">Put</th></tr>';
 K.forEach(k=>{const ce=k===atm?'ATM':(k<x?'ITM':'OTM'),pe=k===atm?'ATM':(k>x?'ITM':'OTM');
-h+='<tr><td style="color:#e9edf3;border-color:#2a3646">'+k.toLocaleString('en-IN')+'</td><td style="color:'+c[ce]+';border-color:#2a3646;font-weight:600">'+ce+'</td><td style="color:'+c[pe]+';border-color:#2a3646;font-weight:600">'+pe+'</td></tr>';});
+h+='<tr><td style="color:#244361;border-color:#2a3646">'+k.toLocaleString('en-IN')+'</td><td style="color:'+c[ce]+';border-color:#2a3646;font-weight:600">'+ce+'</td><td style="color:'+c[pe]+';border-color:#2a3646;font-weight:600">'+pe+'</td></tr>';});
 document.getElementById('mt').innerHTML=h;}s.addEventListener('input',u);u();})();</script>
 </body></html>

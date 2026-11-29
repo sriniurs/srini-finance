@@ -55,3 +55,16 @@ body>.wrap{width:min(1320px,calc(100% - 32px))}
 .hero .hero-copy{display:flex;align-items:baseline;gap:.15rem 1.25rem;flex-wrap:wrap;padding:.66rem clamp(13px,2.4vw,27px)}
 .hero h1{font-size:clamp(1.35rem,2.8vw,2.05rem)}
 .hero-copy>p:not(.eyebrow){margin:0;font-size:.9rem}
+
+/* Opening Bell chart and compact workbench */
+body>.wrap{width:min(1320px,calc(100% - 32px))}
+.graph-panel{background:#fff;color:#142339;border-color:#c2d7f4}
+.graph-panel .hint,.quote-box label small,.quote-box p{color:#435b76}
+.graph-panel .chart-jump,.quote-box a{color:#0750b6}
+.graph-panel input:not([type=range]){background:#f1f6fc;color:#142339;border-color:#a9c0de}
+.lab-panel input[type=range]{accent-color:#0758d8}
+.graph-panel svg{background:#f5f9ff;border:1px solid #d6e3f4}
+.readouts div{background:#fff8e7;border-color:#e7ca87;color:#865200}
+.readouts div+div{background:#eaf8f0;border-color:#bbdfca;color:#08764f}
+.quote-box{background:#f1f6fc;border-color:#c2d7f4}.quote-box output:not([hidden]){color:#142339}
+@media(max-width:520px){body>.wrap{width:calc(100% - 20px)}}

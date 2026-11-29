@@ -4,7 +4,7 @@
 <title>Gamma — Options with Zappy &amp; Bolt</title>
 <meta name="description" content="Why expiry day is dangerous. Zappy and Prof. Bolt explain gamma, how fast delta changes, and why it matters most for sellers near expiry, with Nifty at 25,000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0f1b2d;--paper:#f6f4ee;--card:#fff;--line:#d9d4c7;--grid:#e8e3d6;--mint:#0f8a5f;--mintbg:#e3f4ec;--coral:#d6453d;--coralbg:#fbe6e3;--amber:#e7a81c;--blue:#2453a6;--muted:#5d6675}
 @media (prefers-color-scheme:dark){:root{--ink:#e9edf3;--paper:#0d141f;--card:#151f2e;--line:#2a3646;--grid:#1a2533;--mint:#3ccf94;--mintbg:#123327;--coral:#ff7a70;--coralbg:#3a1c1b;--amber:#f2c14e;--blue:#7fa6ff;--muted:#9aa6b8}}
@@ -136,8 +136,8 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
 .mini4 p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mini4 svg{width:100%;height:auto;display:block;background:#0f1b2d;border-radius:8px;margin-top:6px}
 .formula{text-align:center;font:600 17px/1.5 "IBM Plex Mono",monospace;padding:12px;border:2px dashed var(--line);border-radius:12px;margin:12px 0}
-</style></head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
+</style><link rel="stylesheet" href="../../assets/opening-bell-article.css?v=1"></head>
+<body class="opening-article"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kiran" viewBox="0 0 64 64">
     <rect x="12" y="46" width="40" height="22" rx="10" fill="var(--blue)" stroke="#151515" stroke-width="2"/>
     <circle cx="32" cy="30" r="15" fill="var(--skin)" stroke="#151515" stroke-width="2"/>
     <path d="M17 26 L20 14 L25 21 L29 11 L33 20 L38 11 L41 21 L46 15 L47 27 Q32 19 17 26Z" fill="var(--hair)" stroke="#151515" stroke-width="1.5"/>
@@ -154,7 +154,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
     <path d="M28 41 Q32 43 36 41" stroke="#151515" stroke-width="1.8" fill="none" stroke-linecap="round"/>
   </symbol></svg>
 <div class="wrap">
-<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span></header>
+<header class="mast"><img src="https://srinipresents.com/assets/brand/logo-clear.png" alt="srini.presents" width="560" height="257"><span class="sec">Options</span><nav class="lesson-nav" aria-label="Finance navigation"><a href="../../">Finance home</a><a href="../">Options library</a><a href="../strategy-lab/">Strategy Lab</a></nav></header>
 <section class="hero">
  <div class="kick">Foundations · 15</div>
  <h1>Gamma</h1>
@@ -205,9 +205,9 @@ function de(S,dd){const v=0.12*Math.sqrt(dd/365);return N(Math.log(S/25000)/v+v/
 const b=document.querySelectorAll('#gseg button');b.forEach(x=>x.addEventListener('click',()=>{days=+x.dataset.v;b.forEach(y=>y.classList.toggle('on',y===x));u();}));
 function u(){const S=+g('gs').value;g('gv').textContent=S.toLocaleString('en-IN');const dv=de(S,days);g('go').textContent=dv.toFixed(2);
 const W=340,H=160,P=20,sx=x=>P+(x-24700)/600*(W-2*P),sy=y=>H-P-y*(H-2*P);let pts='';for(let x=24700;x<=25300;x+=10)pts+=sx(x).toFixed(1)+','+sy(de(x,days)).toFixed(1)+' ';
-g('gch').innerHTML='<line x1="'+P+'" y1="'+sy(0)+'" x2="'+(W-P)+'" y2="'+sy(0)+'" stroke="#3a4a62"/><line x1="'+P+'" y1="'+sy(1)+'" x2="'+(W-P)+'" y2="'+sy(1)+'" stroke="#3a4a62" stroke-dasharray="4 4"/>'+
-'<text x="'+(P+2)+'" y="'+(sy(1)-4)+'" fill="#9aa6b8" font-size="10" font-family="IBM Plex Mono">delta 1</text><polyline points="'+pts+'" fill="none" stroke="#f2c14e" stroke-width="3"/>'+
-'<circle cx="'+sx(S)+'" cy="'+sy(dv)+'" r="5" fill="#7fa6ff"/><text x="'+sx(25000)+'" y="'+(H-5)+'" fill="#9aa6b8" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">25,000</text>';
+g('gch').innerHTML='<line x1="'+P+'" y1="'+sy(0)+'" x2="'+(W-P)+'" y2="'+sy(0)+'" stroke="#a0b7d2"/><line x1="'+P+'" y1="'+sy(1)+'" x2="'+(W-P)+'" y2="'+sy(1)+'" stroke="#a0b7d2" stroke-dasharray="4 4"/>'+
+'<text x="'+(P+2)+'" y="'+(sy(1)-4)+'" fill="#4a6079" font-size="10" font-family="IBM Plex Mono">delta 1</text><polyline points="'+pts+'" fill="none" stroke="#9b6100" stroke-width="3"/>'+
+'<circle cx="'+sx(S)+'" cy="'+sy(dv)+'" r="5" fill="#0758d8"/><text x="'+sx(25000)+'" y="'+(H-5)+'" fill="#4a6079" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">25,000</text>';
 const up=de(S+50,days)-dv;g('gmsg').textContent='Another 50 points up would change delta by about '+(up>=0?'+':'')+up.toFixed(2)+'. One lot then moves about ₹'+Math.round(dv*65)+' per Nifty point.';}
 g('gs').addEventListener('input',u);u();})();
 function hoverSlider(svgId,sliderId,lo,hi,step){const s=document.getElementById(svgId),r0=document.getElementById(sliderId);if(!s||!r0)return;

@@ -50,26 +50,26 @@ function draw(){
  const y0=points.map(p=>pnl(p,0)),y1=points.map(p=>pnl(p,state.days));
  const top=Math.max(1,...y0,...y1),bot=Math.min(-1,...y0,...y1);
  const x=p=>64+(p-lo)/(hi-lo)*588,y=v=>18+(top-v)/(top-bot)*240;
- const yellow='#f2c14e',green='#3ccf94',dim='#aab5c6';
+ const yellow='#9b6100',green='#087b54',dim='#4a6079';
  const line=(x1,y1,x2,y2,stroke,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" '+extra+'/>';
  const text=(x,y,t,anchor)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+dim+'" font-family="IBM Plex Mono,monospace" font-size="17">'+t+'</text>';
  const curves=(v,c,dash)=>'<polyline data-curve="'+(c===yellow?'expiry':'selected')+'" points="'+points.map((p,i)=>x(p).toFixed(1)+','+y(v[i]).toFixed(1)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(c===yellow?'3.5':'2.8')+'" '+(dash?'stroke-dasharray="7 5"':'')+'/>';
  const sx=x(state.scenario);
  let marker='';
  if(niftyQuote!==null){
-  const qx=x(niftyQuote),value=pnl(niftyQuote,state.days),qy=y(value),tone=Math.round(value)<0?'#ff9189':Math.round(value)>0?green:'#e9edf3';
+  const qx=x(niftyQuote),value=pnl(niftyQuote,state.days),qy=y(value),tone=Math.round(value)<0?'#b42835':Math.round(value)>0?green:'#244361';
   const price=niftyQuote.toLocaleString('en-IN',{maximumFractionDigits:2}),label='Nifty 50 '+price+' · '+money(value);
   const size=16,bw=Math.min(480,label.length*10+24),bx=Math.max(65,Math.min(651-bw,qx>358?qx-bw-9:qx+9)),by=qy<55?Math.min(224,qy+13):Math.max(19,qy-36);
-  marker=line(qx,18,qx,258,'#e9edf3','stroke-width="1.7" stroke-dasharray="1 5" stroke-linecap="round" data-marker="nifty-50"')+
-   '<circle cx="'+qx+'" cy="'+qy+'" r="4.5" fill="'+tone+'" stroke="#0f1b2d" stroke-width="1.6"/>'+
-   '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="27" rx="5" fill="#0b1320" stroke="#8b9bb3"/>'+
+  marker=line(qx,18,qx,258,'#244361','stroke-width="1.7" stroke-dasharray="1 5" stroke-linecap="round" data-marker="nifty-50"')+
+   '<circle cx="'+qx+'" cy="'+qy+'" r="4.5" fill="'+tone+'" stroke="#fff" stroke-width="1.6"/>'+
+   '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="27" rx="5" fill="#ffffff" stroke="#95b0d0"/>'+
    '<text x="'+(bx+9)+'" y="'+(by+18)+'" fill="'+tone+'" font-family="IBM Plex Mono,monospace" font-size="'+size+'">'+label+'</text>';
   const summary='Nifty 50 '+price+' · '+money(value)+' modeled P/L at '+state.days+' day'+(state.days===1?'':'s')+' to '+(mixed?'first expiry':'expiry');
   if(quotePnl.textContent!==summary)quotePnl.textContent=summary;
   quotePnl.hidden=false;
  }
- svg.innerHTML=[0,.25,.5,.75,1].map(i=>line(64,18+240*i,652,18+240*i,'#35455a')).join('')+line(64,y(0),652,y(0),'#8495ac','stroke-dasharray="5 4"')+
- line(sx,18,sx,258,'#b6c6d9','stroke-dasharray="3 4"')+curves(y0,yellow,false)+curves(y1,green,state.days===0)+
+ svg.innerHTML=[0,.25,.5,.75,1].map(i=>line(64,18+240*i,652,18+240*i,'#d5e3f4')).join('')+line(64,y(0),652,y(0),'#8199b6','stroke-dasharray="5 4"')+
+ line(sx,18,sx,258,'#849bb5','stroke-dasharray="3 4"')+curves(y0,yellow,false)+curves(y1,green,state.days===0)+
  [0,state.days].map((d,i)=>'<circle cx="'+sx+'" cy="'+y(pnl(state.scenario,d))+'" r="'+(i?3:5)+'" fill="'+(i?green:yellow)+'"/>').join('')+
  text(64,287,fmt(lo),'start')+text(358,287,fmt((lo+hi)/2),'middle')+text(652,287,fmt(hi),'end')+text(57,24,money(top),'end')+text(57,260,money(bot),'end')+marker;
 }
